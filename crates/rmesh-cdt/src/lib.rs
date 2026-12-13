@@ -96,3 +96,87 @@ pub fn polygon(p: Vec<Point>) -> Result<TriMesh> {
 
 /// Closed triangular surfaces and conforming Delaunay tetrahedralization.
 pub mod volume;
+
+/// Disjoint, possibly nested rings. Even-odd parity excludes holes. Missing
+/// constraints are recovered by splitting, never by deleting an input edge.
+pub fn rings(rings: &[Vec<Point>], budget: usize) -> Result<TriMesh> {
+    use std::collections::{BTreeSet, VecDeque};
+    let mut points = Vec::new();
+    let mut locks = BTreeSet::<[usize; 2]>::new();
+    for ring in rings {
+        polygon(ring.clone())?;
+        let offset = points.len();
+        for i in 0..ring.len() {
+            let j = (i + 1) % ring.len();
+            for &[u, v] in &locks {
+                if u < offset && intersect(points[u], points[v], ring[i], ring[j]) {
+                    return Err("rings intersect or touch");
+                }
+            }
+            locks.insert([offset + i.min(j), offset + i.max(j)]);
+        }
+        points.extend_from_slice(ring)
+    }
+    for step in 0..=budget {
+        let dt = rmesh_delaunay::triangulate(points.clone())?;
+        let faces = rmesh_topology::facets(&dt)?;
+        let edge = |f: &rmesh_topology::Face| {
+            let mut e = [f.nodes[0], f.nodes[1]];
+            e.sort_unstable();
+            e
+        };
+        let present: BTreeSet<_> = faces.iter().map(edge).collect();
+        if let Some(&[a, b]) = locks.difference(&present).next() {
+            if step == budget {
+                break;
+            }
+            let i = points.len();
+            let q = std::array::from_fn(|k| (points[a][k] + points[b][k]) * 0.5);
+            points.push(q);
+            locks.remove(&[a, b]);
+            locks.insert([a, i]);
+            locks.insert([b, i]);
+            continue;
+        }
+        let n = dt.cells().len();
+        let mut g = vec![Vec::new(); n + 1];
+        for f in faces {
+            let (a, b) = (f.owner, f.neighbour.unwrap_or(n));
+            let flip = locks.contains(&edge(&f));
+            g[a].push((b, flip));
+            g[b].push((a, flip));
+        }
+        let mut q = VecDeque::from([(n, false)]);
+        let mut parity = vec![None; n + 1];
+        parity[n] = Some(false);
+        while let Some((a, s)) = q.pop_front() {
+            for &(b, f) in &g[a] {
+                match parity[b] {
+                    None => {
+                        parity[b] = Some(s ^ f);
+                        q.push_back((b, s ^ f))
+                    }
+                    Some(t) if t != s ^ f => return Err("inconsistent ring parity"),
+                    _ => {}
+                }
+            }
+        }
+        let cells = dt
+            .cells()
+            .iter()
+            .zip(parity)
+            .filter_map(|(&t, s)| (s == Some(true)).then_some(t))
+            .collect();
+        let result = TriMesh::new(points, cells)?;
+        let boundary: BTreeSet<_> = rmesh_topology::facets(&result)?
+            .iter()
+            .filter(|f| f.neighbour.is_none())
+            .map(edge)
+            .collect();
+        if boundary != locks {
+            return Err("ring coverage mismatch");
+        }
+        return Ok(result);
+    }
+    Err("ring recovery exhausted budget")
+}

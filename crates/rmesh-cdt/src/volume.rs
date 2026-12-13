@@ -1,6 +1,6 @@
 //! Steiner recovery on a full Delaunay triangulation, followed by parity carving.
 use rmesh_core::{Point, Result, TetMesh, check_points};
-use rmesh_delaunay::{insert_point, tetrahedralize};
+use rmesh_delaunay::Incremental;
 use rmesh_geometry::distance2;
 use rmesh_predicates::{orient2d, orient3d};
 use rmesh_topology::{Face, facets};
@@ -109,12 +109,21 @@ impl Surface {
     pub fn generate_with(
         &self,
         budget: usize,
-        mut choose: impl FnMut(&TetMesh) -> Result<Option<Site>>,
+        choose: impl FnMut(&TetMesh) -> Result<Option<Site>>,
     ) -> Result<Volume> {
-        let mut full = tetrahedralize(self.points.clone())?;
+        self.recover(budget, choose, None).map(|p| p.0)
+    }
+    fn recover(
+        &self,
+        budget: usize,
+        mut choose: impl FnMut(&TetMesh) -> Result<Option<Site>>,
+        interfaces: Option<&BTreeMap<u32, [u32; 2]>>,
+    ) -> Result<(Volume, Vec<u32>)> {
+        let mut generator = Incremental::new(self.points.clone())?;
         let mut marks = self.faces.clone();
         let mut stats = Stats::default();
         loop {
+            let full = generator.snapshot()?;
             let faces = facets(&full)?;
             let repair = missing(&full, &faces, &marks)?;
             let site = if let Some(s) = repair {
@@ -123,7 +132,7 @@ impl Surface {
                 }
                 s
             } else {
-                let mesh = carve(&full, &faces, &marks)?;
+                let (mesh, regions) = carve(&full, &faces, &marks, interfaces)?;
                 let Some(s) = choose(&mesh)? else {
                     let initial = patch_areas(&self.points, &self.faces);
                     let final_areas = patch_areas(mesh.points(), &marks);
@@ -134,11 +143,14 @@ impl Surface {
                     }) {
                         return Err("boundary patch area changed during recovery");
                     }
-                    return Ok(Volume {
-                        mesh,
-                        markers: marks,
-                        stats,
-                    });
+                    return Ok((
+                        Volume {
+                            mesh,
+                            markers: marks,
+                            stats,
+                        },
+                        regions,
+                    ));
                 };
                 if stats.added() >= budget {
                     return Err("adaptive refinement exhausted Steiner budget");
@@ -165,7 +177,7 @@ impl Surface {
                         {
                             return Err("refinement point must be strictly inside a cell");
                         }
-                        full = insert_point(&full, q)?;
+                        generator = generator.insert(q)?;
                         continue;
                     }
                 }
@@ -209,7 +221,7 @@ impl Surface {
             if p.contains(&q) {
                 return Err("recovery stalled at an existing point");
             }
-            full = insert_point(&full, q)?;
+            generator = generator.insert(q)?;
         }
     }
 }
@@ -261,22 +273,40 @@ fn missing(m: &TetMesh, faces: &[Face], marks: &Markers) -> Result<Option<Repair
     }
     Ok(candidate)
 }
-fn carve(m: &TetMesh, faces: &[Face], marks: &Markers) -> Result<TetMesh> {
+fn carve(
+    m: &TetMesh,
+    faces: &[Face],
+    marks: &Markers,
+    interfaces: Option<&BTreeMap<u32, [u32; 2]>>,
+) -> Result<(TetMesh, Vec<u32>)> {
     // A virtual outside cell connects every convex hull face. Crossing a shell flips parity.
     let outside = m.cells().len();
     let mut graph = vec![vec![]; outside + 1];
     for f in faces {
         let (a, b) = (f.owner, f.neighbour.unwrap_or(outside));
-        let flip = marks.contains_key(&face_key(f)?);
+        let flip = marks.get(&face_key(f)?).copied();
         graph[a].push((b, flip));
         graph[b].push((a, flip));
     }
     let mut state = vec![None; graph.len()];
-    state[outside] = Some(false);
-    let mut queue = VecDeque::from([(outside, false)]);
+    state[outside] = Some(0u32);
+    let mut queue = VecDeque::from([(outside, 0u32)]);
     while let Some((i, s)) = queue.pop_front() {
         for &(j, flip) in &graph[i] {
-            let next = s ^ flip;
+            let next = match (flip, interfaces) {
+                (None, _) => s,
+                (Some(_), None) => s ^ 1,
+                (Some(tag), Some(map)) => {
+                    let [a, b] = *map.get(&tag).ok_or("unknown interface")?;
+                    if s == a {
+                        b
+                    } else if s == b {
+                        a
+                    } else {
+                        return Err("overlap or inconsistent regions");
+                    }
+                }
+            };
             match state[j] {
                 None => {
                     state[j] = Some(next);
@@ -288,9 +318,12 @@ fn carve(m: &TetMesh, faces: &[Face], marks: &Markers) -> Result<TetMesh> {
         }
     }
     let mut used = vec![false; m.points().len()];
+    let mut regions = Vec::new();
     let mut cells = Vec::new();
     for (i, &c) in m.cells().iter().enumerate() {
-        if state[i].ok_or("unreachable cell")? {
+        let region = state[i].ok_or("unreachable cell")?;
+        if region != 0 {
+            regions.push(region);
             cells.push(c);
             for j in c {
                 used[j] = true
@@ -303,13 +336,13 @@ fn carve(m: &TetMesh, faces: &[Face], marks: &Markers) -> Result<TetMesh> {
     let mesh = TetMesh::new(m.points().to_vec(), cells)?;
     let boundary: BTreeSet<_> = facets(&mesh)?
         .iter()
-        .filter(|f| f.neighbour.is_none())
+        .filter(|f| f.neighbour.is_none_or(|j| regions[j] != regions[f.owner]))
         .map(face_key)
         .collect::<Result<_>>()?;
     if !boundary.iter().eq(marks.keys()) {
         return Err("boundary coverage mismatch");
     }
-    Ok(mesh)
+    Ok((mesh, regions))
 }
 
 fn same_side(s: [f64; 3]) -> bool {
@@ -394,3 +427,189 @@ fn patch_areas(p: &[Point], faces: &Markers) -> BTreeMap<u32, f64> {
     }
     areas
 }
+
+#[path = "locked.rs"]
+mod locked;
+impl Surface {
+    /// Keep every input triangle intact. First test the unconstrained DT, then
+    /// try a kernel point. Reject a fan unless it passes local Delaunay tests.
+    pub fn preserve_facets(&self, budget: usize) -> Result<Volume> {
+        if let Ok(v) = self.generate(0) {
+            return Ok(v);
+        }
+        if budget > 0
+            && let Ok(fan) = self.fan(true)
+        {
+            return Ok(fan);
+        }
+        locked::solve(self, budget)
+    }
+    /// Conforming star fill for a transition layer. Does not enforce empty spheres.
+    pub fn star_fill(&self) -> Result<Volume> {
+        self.fan(false)
+    }
+    fn fan(&self, strict: bool) -> Result<Volume> {
+        let q = rmesh_geometry::centroid(&self.points).ok_or("missing kernel point")?;
+        let mut p = self.points.clone();
+        let n = p.len();
+        p.push(q);
+        let mut cells = Vec::new();
+        for &[a, b, c] in self.faces.keys() {
+            let s = orient3d(p[a], p[b], p[c], q);
+            if s == 0. {
+                return Err("kernel candidate coplanar with a constraint");
+            }
+            cells.push(if s > 0. { [a, b, c, n] } else { [a, c, b, n] });
+        }
+        let mesh = TetMesh::new(p, cells)?;
+        let fs = facets(&mesh).map_err(|_| "surface not visible from kernel candidate")?;
+        let mut border = BTreeSet::new();
+        for f in fs {
+            if let Some(j) = f.neighbour {
+                let other = mesh.cells()[j]
+                    .iter()
+                    .find(|id| !f.nodes.contains(id))
+                    .ok_or("inconsistent face")?;
+                let [a, b, c, d] = mesh.vertices(&mesh.cells()[f.owner]);
+                if strict && rmesh_predicates::in_open_sphere(a, b, c, d, mesh.points()[*other]) {
+                    return Err("fixed-facet fan is not locally Delaunay");
+                }
+            } else {
+                border.insert(face_key(&f)?);
+            }
+        }
+        if !border.iter().eq(self.faces.keys()) {
+            return Err("boundary coverage mismatch");
+        }
+        // Each radial face has two opposite uses. Reject disconnected vertex links.
+
+        let mut graph = vec![Vec::new(); n];
+        for &t in self.faces.keys() {
+            for [a, b] in edges(t) {
+                graph[a].push(b);
+                graph[b].push(a)
+            }
+        }
+        let mut stack = vec![0];
+        let mut visited = BTreeSet::new();
+        while let Some(i) = stack.pop() {
+            if visited.insert(i) {
+                stack.extend(graph[i].iter().copied())
+            }
+        }
+        if visited.len() != n {
+            return Err("a single kernel cannot fill multiple shells");
+        }
+        Ok(Volume {
+            mesh,
+            markers: self.faces.clone(),
+            stats: Stats {
+                adaptive: 1,
+                ..Stats::default()
+            },
+        })
+    }
+}
+
+/// One conforming volume, positive material regions and a single copy of
+/// each interface. Patch indices refer to (region, original surface marker).
+pub struct Regions {
+    pub volume: Volume,
+    pub region: Vec<u32>,
+    pub patches: BTreeMap<u32, Vec<(u32, u32)>>,
+}
+/// Inputs are closed, non-overlapping, explicitly matched shells sharing
+/// global vertex indices. Opposite sides of a contact must use identical triangles.
+pub fn partition(
+    points: Vec<Point>,
+    bodies: &[Vec<(Triangle, u32)>],
+    budget: usize,
+) -> Result<Regions> {
+    if bodies.is_empty() || bodies.len() > i32::MAX as usize {
+        return Err("invalid body count");
+    }
+    check_points(&points, false)?;
+    let mut uses = BTreeMap::<Triangle, Vec<(u32, u32)>>::new();
+    for (i, body) in bodies.iter().enumerate() {
+        let mut local = BTreeMap::new();
+        let mut p = vec![];
+        let mut tris = vec![];
+        for &(tri, tag) in body {
+            if tri.iter().any(|&j| j >= points.len()) {
+                return Err("missing shared vertex");
+            }
+            let t = tri.map(|j| {
+                *local.entry(j).or_insert_with(|| {
+                    p.push(points[j]);
+                    p.len() - 1
+                })
+            });
+            tris.push((t, tag));
+            uses.entry(key(tri))
+                .or_default()
+                .push(((i + 1) as u32, tag));
+        }
+        Surface::new(p, tris)?;
+    }
+    let mut patches = BTreeMap::new();
+    let mut index = BTreeMap::new();
+    let mut pairs = BTreeMap::new();
+    let mut faces = Markers::new();
+    for (t, tags) in uses {
+        let pair = match tags.as_slice() {
+            [(a, _)] => [*a, 0],
+            [(a, _), (b, _)] if a != b => [*a, *b],
+            _ => return Err("invalid interface multiplicity"),
+        };
+        let id = *index
+            .entry(tags.clone())
+            .or_insert_with(|| patches.len() as u32 + 1);
+        patches.insert(id, tags);
+        pairs.insert(id, pair);
+        faces.insert(t, id);
+    }
+    validate_intersections(&points, &faces)?;
+    let (volume, region) = Surface { points, faces }.recover(budget, |_| Ok(None), Some(&pairs))?;
+    if region.iter().collect::<BTreeSet<_>>().len() != bodies.len() {
+        return Err("missing material");
+    }
+    Ok(Regions {
+        volume,
+        region,
+        patches,
+    })
+}
+
+impl Surface {
+    /// Reject intersecting shells and either direction of containment. Used
+    /// for distinct closed obstacles, with no common vertices or contact.
+    pub fn disjoint(&self, other: &Surface) -> Result<()> {
+        let mut p = self.points.clone();
+        let n = p.len();
+        p.extend_from_slice(&other.points);
+        let mut faces = self.faces.clone();
+        faces.extend(other.faces.keys().map(|t| (t.map(|i| i + n), 1)));
+        validate_intersections(&p, &faces)?;
+        for (a, b) in [(self, other), (other, self)] {
+            let lo: Point = std::array::from_fn(|k| {
+                a.points.iter().map(|p| p[k]).fold(f64::INFINITY, f64::min)
+            });
+            let hi: Point = std::array::from_fn(|k| {
+                a.points
+                    .iter()
+                    .map(|p| p[k])
+                    .fold(f64::NEG_INFINITY, f64::max)
+            });
+            for &q in &b.points {
+                if (0..3).all(|k| q[k] >= lo[k] && q[k] <= hi[k]) && locked::inside(a, q)? {
+                    return Err("nested obstacle");
+                }
+            }
+        }
+        Ok(())
+    }
+}
+
+#[path = "components.rs"]
+mod components;
+pub use components::partition_components;

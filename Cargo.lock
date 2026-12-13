@@ -4,16 +4,18 @@ version = 4
 
 [[package]]
 name = "rmesh-boundary"
-version = "0.3.1"
+version = "0.6.0"
 dependencies = [
+ "rmesh-cdt",
  "rmesh-core",
  "rmesh-extrude",
+ "rmesh-geometry",
  "rmesh-hybrid",
 ]
 
 [[package]]
 name = "rmesh-cdt"
-version = "0.3.1"
+version = "0.6.0"
 dependencies = [
  "rmesh-core",
  "rmesh-delaunay",
@@ -24,7 +26,7 @@ dependencies = [
 
 [[package]]
 name = "rmesh-cli"
-version = "0.3.1"
+version = "0.6.0"
 dependencies = [
  "rmesh-boundary",
  "rmesh-cdt",
@@ -48,11 +50,11 @@ dependencies = [
 
 [[package]]
 name = "rmesh-core"
-version = "0.3.1"
+version = "0.6.0"
 
 [[package]]
 name = "rmesh-delaunay"
-version = "0.3.1"
+version = "0.6.0"
 dependencies = [
  "rmesh-core",
  "rmesh-predicates",
@@ -60,7 +62,7 @@ dependencies = [
 
 [[package]]
 name = "rmesh-extrude"
-version = "0.3.1"
+version = "0.6.0"
 dependencies = [
  "rmesh-core",
  "rmesh-hybrid",
@@ -68,7 +70,7 @@ dependencies = [
 
 [[package]]
 name = "rmesh-geometry"
-version = "0.3.1"
+version = "0.6.0"
 dependencies = [
  "rmesh-core",
  "rmesh-predicates",
@@ -76,7 +78,7 @@ dependencies = [
 
 [[package]]
 name = "rmesh-hybrid"
-version = "0.3.1"
+version = "0.6.0"
 dependencies = [
  "rmesh-core",
  "rmesh-geometry",
@@ -87,35 +89,37 @@ dependencies = [
 
 [[package]]
 name = "rmesh-io"
-version = "0.3.1"
+version = "0.6.0"
 dependencies = [
  "rmesh-cdt",
  "rmesh-core",
  "rmesh-geometry",
  "rmesh-hybrid",
+ "rmesh-refine",
  "rmesh-topology",
 ]
 
 [[package]]
 name = "rmesh-optimize"
-version = "0.3.1"
+version = "0.6.0"
 dependencies = [
  "rmesh-core",
  "rmesh-geometry",
+ "rmesh-predicates",
  "rmesh-quality",
  "rmesh-topology",
 ]
 
 [[package]]
 name = "rmesh-predicates"
-version = "0.3.1"
+version = "0.6.0"
 dependencies = [
  "rmesh-core",
 ]
 
 [[package]]
 name = "rmesh-quality"
-version = "0.3.1"
+version = "0.6.0"
 dependencies = [
  "rmesh-core",
  "rmesh-geometry",
@@ -124,7 +128,7 @@ dependencies = [
 
 [[package]]
 name = "rmesh-recombine"
-version = "0.3.1"
+version = "0.6.0"
 dependencies = [
  "rmesh-core",
  "rmesh-geometry",
@@ -135,7 +139,7 @@ dependencies = [
 
 [[package]]
 name = "rmesh-refine"
-version = "0.3.1"
+version = "0.6.0"
 dependencies = [
  "rmesh-cdt",
  "rmesh-core",
@@ -146,7 +150,7 @@ dependencies = [
 
 [[package]]
 name = "rmesh-spatial"
-version = "0.3.1"
+version = "0.6.0"
 dependencies = [
  "rmesh-core",
  "rmesh-geometry",
@@ -154,7 +158,7 @@ dependencies = [
 
 [[package]]
 name = "rmesh-structured"
-version = "0.3.1"
+version = "0.6.0"
 dependencies = [
  "rmesh-core",
  "rmesh-extrude",
@@ -163,14 +167,14 @@ dependencies = [
 
 [[package]]
 name = "rmesh-topology"
-version = "0.3.1"
+version = "0.6.0"
 dependencies = [
  "rmesh-core",
 ]
 
 [[package]]
 name = "rmesh-transition"
-version = "0.3.1"
+version = "0.6.0"
 dependencies = [
  "rmesh-core",
  "rmesh-extrude",
@@ -179,7 +183,7 @@ dependencies = [
 
 [[package]]
 name = "rmesh-voronoi"
-version = "0.3.1"
+version = "0.6.0"
 dependencies = [
  "rmesh-core",
 ]

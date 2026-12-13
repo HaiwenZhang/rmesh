@@ -1,73 +1,131 @@
-rmesh CAD 0.2.0 | rmesh 0.3.1 | Windows x64
+rmesh CAD 0.5.0 | rmesh 0.6.0 | Windows x64
+84 core and 19 CAD release tests passed. Both workspaces passed fmt and clippy -D warnings.
+1000 rigid instances, 10000 nodes, 12000 tets, 6000000 mm^3.
+Partial contact 450 mm^2, 2 x 6000 mm^3. Gmsh Gauss4 positive samples on all nine v06 meshes.
+See docs/v0.6.md for commands, limitations and performance measurements.
+boundary=404 interior=2086224 all points used, all interior faces locally Delaunay
+points=155000 tets=1043213 build=7.677s total=8.770s volume=0.9984745652808175 smallest=1.5042812651447437e-10
+65d2d203782c41ab2bee6cfe37c5201ad094422fa0fcecf14802cb0a06a542d8  Cargo.lock
+6f2921bf90f70c01669ecd0404a15673206463697e59587b61b497dcad02ba32  integrations/solidcore/Cargo.lock
+cbde50e464007d99a2e91ea035e2cd26a8547ae2ad7a87a5a8ea2f1e03c18054  examples/generated/v06/contact.msh
+
+Historical run
+rmesh CAD 0.4.0 | rmesh 0.5.0 | Windows x64
+SolidCore c5a2d69c0feb71427bc110ec65b7d39cd4531b9b
+Release tests passed 74 core + 17 CAD. Both workspaces passed fmt and clippy -D warnings.
+See docs/v0.5.md for commands, comparison and limitations.
+Gmsh 4.15.2 Gauss4 positive Jacobian samples for 5 new meshes.
+Gmsh periodic 9 pairs, 2 physical groups and 3 data views roundtripped in text and binary.
+Cylinder 2370 nodes, 6123 Tet4, 4522 boundary triangles. Minimum mean ratio 0.111299.
+Angle range 8.005888 to 165.493536 degrees. Volume 1567.60192352918 mm^3.
+SHA256 from repository root
+8bf2c0de6ac1d30f8f09e4aab25b74743cd1c634740b417eb7e62db338d9e85d  Cargo.lock
+d15125060b6f60cb0e30bee0856acf121249b8fa841f5cf630efb9ed5dd16312  integrations/solidcore/Cargo.lock
+78a9514b804ad9d61b54d33e59f3da1a188e5e02c05cac19dcdae162e6416808  integrations/solidcore/examples/cylinder-angle8.msh
+a00c0f62807667e0651ca7e00bb8fbfa3861433ea62e6c3c51e0bf6c74a87367  integrations/solidcore/examples/cylinder-angle8.csv
+fb4780bec4f1a89459589dc03912bae3f4d0628d5df3a8b7947754ab1de77a4b  integrations/solidcore/examples/mapped.msh
+
+Historical run
+rmesh CAD 0.3.0 | rmesh 0.4.0 | Windows x64
 Rust: rustc 1.99.0 (b940084d7 2026-09-28)
 Cargo: cargo 1.99.0 (5f94df478 2026-08-27)
 SolidCore: c5a2d69c0feb71427bc110ec65b7d39cd4531b9b
-Root lock SHA256: 13CFB68B809F93F74D44C816745EC4391C706B91681A95C531613F2078C84FC2
-CAD lock SHA256: A65E5948A2129A97247877F41F82DE6DF30046B3CE14F34E7AD2DE364EF8B206
-Release tests: rmesh 50 + CAD 9
-Clippy and fmt passed for both workspaces.
+Root lock SHA256: D15D5AFECCB5688EB93E6D9D6185E4C3B19F126D42B7FCCBF9E58AB47404CE9E
+CAD lock SHA256: E6B5B40B4538FBD8FC7A667542041CF3255E481AB9118055823100590EF1CB5D
+Release tests: 70 core + 16 CAD. Clippy and fmt passed.
 
-Fine cylinder: chord 0.01 mm, size 6 mm, max volume 4 mm^3, budget 60, flip target 0.1, quality floor 0.06, max relative volume error 0.005
+Fine cylinder, chord=0.01, size=6, max-volume=4, budget=60, repair=128, dihedral=8, target=floor=0.1, max-volume-error=0.005
 surface nodes=2256 triangles=4508 patches=3 unshaped_faces=0
 quality_before=2.724200e-11 below_target=159->53 passes=9 flips_23=8 flips_32=98 flips_44=8
+interior_added=21
+dihedral_violations=260->69
+dihedral_degrees=[4.92537635383701, 172.92836292805845] final_below_target=0
 cad_volume_mm3=1570.7963267948967 relative_volume_error=2.033620e-3
-volume nodes=2311 tets=5740 boundary=4522 volume_mm3=1567.601923529176 min_quality=0.061762
-Elapsed seconds (single run): 5.878669
-Two runs identical. SHA256 cylinder-fine.msh C5602787A7A7917E0FC100402AFEC73EE9C6AA5D070D34CBC7CA92E3F3338D55
-Two runs identical. SHA256 cylinder-fine.csv 7FC26CB66F0E894C472D5CF21902CDC3C3A02682CC385C802D4D3DD54EE1B2EA
-solids=1 failures=0 assembly_records=0
-item=#132 name="block" mm_per_unit=1 vertices=8 edges=12 faces=6 shells=1 bounds_mm=([0.0, 0.0, 0.0], [10.0, 20.0, 30.0])
-cad_volume_mm3=6000
-loops=6 edge_uses=24 step_faces=[43, 70, 89, 104, 119, 130]
-solids=1 failures=0 assembly_records=0
-item=#84 name="cylinder" mm_per_unit=1 vertices=2 edges=3 faces=3 shells=1 bounds_mm=([-5.0, -5.0, 0.0], [5.0, 5.000000000000001, 20.000000000000004])
-cad_volume_mm3=1570.7963267948967
-loops=3 edge_uses=6 step_faces=[74, 78, 82]
-Renamed build: rmesh-cad reproducibility check in 6.3685493 seconds. Identical MSH and CSV.
+linear_mesh nodes=2332 tets=5800 boundary=4522 volume_mm3=1567.6019235291756 min_quality=0.100707
+Elapsed (single run): 3.4598824 seconds
+Repeat output identical. SHA256 cylinder-repaired.msh C68DB82063D563A8B9C32CB76682691C3B23BC3B9462E47CB845A06A0240002E
+Repeat output identical. SHA256 cylinder-repaired.csv 97F2B3DBAABEAF6ADE4EB0C0D78C6EEFE9FF3A0CA87F3456AC5BACA559C12E4C
+solids=2 failures=0 assembly_records=4
+item=#178 name="steel" mm_per_unit=1 vertices=8 edges=12 faces=6 shells=1 bounds_mm=([0.0, 0.0, 0.0], [1.0, 1.0, 1.0])
+cad_volume_mm3=1
+loops=6 edge_uses=24 step_faces=[92, 127, 145, 157, 169, 176]
+item=#263 name="copper" mm_per_unit=1 vertices=8 edges=12 faces=6 shells=1 bounds_mm=([0.0, 0.0, 0.0], [1.0, 1.0, 1.0])
+cad_volume_mm3=1
+loops=6 edge_uses=24 step_faces=[214, 229, 238, 246, 254, 261]
+
+Gmsh 4.15.2 independent validation. Columns: file, nodes, physical groups, (element type, count, minimum sampled Gauss4 determinant). Interface tags listed separately.
+gmsh 4.15.2
+assembly-hex.msh 197 14 [(5, 136, 0.00040796)]
+[(5, [np.int32(5), np.int32(6)])]
+coarsen.msh 28 5 [(4, 72, 0.03125)]
+holed.msh 8 2 [(2, 8, 0.125)]
+locked.msh 16 5 [(4, 36, 0.0625)]
+ply.msh 4 5 [(4, 1, 1.0)]
+split.msh 34 5 [(4, 90, 0.03125)]
+stl.msh 4 2 [(4, 1, 1.0)]
+tri6.msh 24 2 [(9, 8, 0.125)]
+wall.msh 668 4 [(6, 906, 0.02073112)]
+block10.msh 35 7 [(11, 12, 3000.0)]
+cylinder10.msh 944 4 [(11, 408, 2.35103976)]
+assembly.msh 17 14 [(4, 34, 0.25)]
+[(5, [np.int32(5), np.int32(6)])]
+cylinder-repaired.msh 2332 4 [(4, 5800, 0.00271327)]
+
+Point-cloud benchmarks: Random(42), uniform [0,1)^3, single CLI run including ASCII VTK. Old=372851e, new=0.4.0
+1000 new 0.058451700024306774 0 points=1000 cells=6325 boundary=148 interior=12576 measure=0.9240400298370268 min_quality=0.001437
+1000 old 0.10302639997098595 0 points=1000 cells=6325 boundary=148 interior=12576 measure=0.9240400298370268 min_quality=0.001437
+5000 new 0.29602959996555 0 points=5000 cells=32971 boundary=206 interior=65839 measure=0.9797688745584281 min_quality=0.000060
+5000 old 2.0611455000471324 0 points=5000 cells=32971 boundary=206 interior=65839 measure=0.9797688745584281 min_quality=0.000060
+10000 new 0.6240952999796718 0 points=10000 cells=66454 boundary=224 interior=132796 measure=0.9874815345484602 min_quality=0.000309
+10000 old 9.026862800004892 0 points=10000 cells=66454 boundary=224 interior=132796 measure=0.9874815345484602 min_quality=0.000309
+100000 new 11.65513029997237 0 points=100000 cells=672043 boundary=376 interior=1343898 measure=0.9981815055449806 min_quality=0.000032
 spade v2.15.1
 ├── solidcore-kernel v1.0.1 (https://github.com/tangency-labs/solidcore.git?rev=c5a2d69c0feb71427bc110ec65b7d39cd4531b9b#c5a2d69c)
 ├── solidcore-meshfit v1.0.1 (https://github.com/tangency-labs/solidcore.git?rev=c5a2d69c0feb71427bc110ec65b7d39cd4531b9b#c5a2d69c)
 └── solidcore-tess v0.1.0 (https://github.com/tangency-labs/solidcore.git?rev=c5a2d69c0feb71427bc110ec65b7d39cd4531b9b#c5a2d69c)
-rmesh-cad v0.2.0 (<workspace>\integrations\solidcore)
-├── rmesh-cdt v0.3.1 (<workspace>\crates\rmesh-cdt)
-│   ├── rmesh-core v0.3.1 (<workspace>\crates\rmesh-core)
-│   ├── rmesh-delaunay v0.3.1 (<workspace>\crates\rmesh-delaunay)
-│   │   ├── rmesh-core v0.3.1 (<workspace>\crates\rmesh-core)
-│   │   └── rmesh-predicates v0.3.1 (<workspace>\crates\rmesh-predicates)
-│   │       └── rmesh-core v0.3.1 (<workspace>\crates\rmesh-core)
-│   ├── rmesh-geometry v0.3.1 (<workspace>\crates\rmesh-geometry)
-│   │   ├── rmesh-core v0.3.1 (<workspace>\crates\rmesh-core)
-│   │   └── rmesh-predicates v0.3.1 (<workspace>\crates\rmesh-predicates) (*)
-│   ├── rmesh-predicates v0.3.1 (<workspace>\crates\rmesh-predicates) (*)
-│   └── rmesh-topology v0.3.1 (<workspace>\crates\rmesh-topology)
-│       └── rmesh-core v0.3.1 (<workspace>\crates\rmesh-core)
-├── rmesh-geometry v0.3.1 (<workspace>\crates\rmesh-geometry) (*)
-├── rmesh-io v0.3.1 (<workspace>\crates\rmesh-io)
-│   ├── rmesh-cdt v0.3.1 (<workspace>\crates\rmesh-cdt) (*)
-│   ├── rmesh-core v0.3.1 (<workspace>\crates\rmesh-core)
-│   ├── rmesh-geometry v0.3.1 (<workspace>\crates\rmesh-geometry) (*)
-│   ├── rmesh-hybrid v0.3.1 (<workspace>\crates\rmesh-hybrid)
-│   │   ├── rmesh-core v0.3.1 (<workspace>\crates\rmesh-core)
-│   │   ├── rmesh-geometry v0.3.1 (<workspace>\crates\rmesh-geometry) (*)
-│   │   ├── rmesh-predicates v0.3.1 (<workspace>\crates\rmesh-predicates) (*)
-│   │   ├── rmesh-quality v0.3.1 (<workspace>\crates\rmesh-quality)
-│   │   │   ├── rmesh-core v0.3.1 (<workspace>\crates\rmesh-core)
-│   │   │   ├── rmesh-geometry v0.3.1 (<workspace>\crates\rmesh-geometry) (*)
-│   │   │   └── rmesh-topology v0.3.1 (<workspace>\crates\rmesh-topology) (*)
-│   │   └── rmesh-topology v0.3.1 (<workspace>\crates\rmesh-topology) (*)
-│   └── rmesh-topology v0.3.1 (<workspace>\crates\rmesh-topology) (*)
-├── rmesh-optimize v0.3.1 (<workspace>\crates\rmesh-optimize)
-│   ├── rmesh-core v0.3.1 (<workspace>\crates\rmesh-core)
-│   ├── rmesh-geometry v0.3.1 (<workspace>\crates\rmesh-geometry) (*)
-│   ├── rmesh-quality v0.3.1 (<workspace>\crates\rmesh-quality) (*)
-│   └── rmesh-topology v0.3.1 (<workspace>\crates\rmesh-topology) (*)
-├── rmesh-quality v0.3.1 (<workspace>\crates\rmesh-quality) (*)
-├── rmesh-refine v0.3.1 (<workspace>\crates\rmesh-refine)
-│   ├── rmesh-cdt v0.3.1 (<workspace>\crates\rmesh-cdt) (*)
-│   ├── rmesh-core v0.3.1 (<workspace>\crates\rmesh-core)
-│   ├── rmesh-geometry v0.3.1 (<workspace>\crates\rmesh-geometry) (*)
-│   ├── rmesh-hybrid v0.3.1 (<workspace>\crates\rmesh-hybrid) (*)
-│   └── rmesh-predicates v0.3.1 (<workspace>\crates\rmesh-predicates) (*)
+rmesh-cad v0.3.0 (<workspace>\integrations\solidcore)
+├── rmesh-cdt v0.4.0 (<workspace>\crates\rmesh-cdt)
+│   ├── rmesh-core v0.4.0 (<workspace>\crates\rmesh-core)
+│   ├── rmesh-delaunay v0.4.0 (<workspace>\crates\rmesh-delaunay)
+│   │   ├── rmesh-core v0.4.0 (<workspace>\crates\rmesh-core)
+│   │   └── rmesh-predicates v0.4.0 (<workspace>\crates\rmesh-predicates)
+│   │       └── rmesh-core v0.4.0 (<workspace>\crates\rmesh-core)
+│   ├── rmesh-geometry v0.4.0 (<workspace>\crates\rmesh-geometry)
+│   │   ├── rmesh-core v0.4.0 (<workspace>\crates\rmesh-core)
+│   │   └── rmesh-predicates v0.4.0 (<workspace>\crates\rmesh-predicates) (*)
+│   ├── rmesh-predicates v0.4.0 (<workspace>\crates\rmesh-predicates) (*)
+│   └── rmesh-topology v0.4.0 (<workspace>\crates\rmesh-topology)
+│       └── rmesh-core v0.4.0 (<workspace>\crates\rmesh-core)
+├── rmesh-geometry v0.4.0 (<workspace>\crates\rmesh-geometry) (*)
+├── rmesh-io v0.4.0 (<workspace>\crates\rmesh-io)
+│   ├── rmesh-cdt v0.4.0 (<workspace>\crates\rmesh-cdt) (*)
+│   ├── rmesh-core v0.4.0 (<workspace>\crates\rmesh-core)
+│   ├── rmesh-geometry v0.4.0 (<workspace>\crates\rmesh-geometry) (*)
+│   ├── rmesh-hybrid v0.4.0 (<workspace>\crates\rmesh-hybrid)
+│   │   ├── rmesh-core v0.4.0 (<workspace>\crates\rmesh-core)
+│   │   ├── rmesh-geometry v0.4.0 (<workspace>\crates\rmesh-geometry) (*)
+│   │   ├── rmesh-predicates v0.4.0 (<workspace>\crates\rmesh-predicates) (*)
+│   │   ├── rmesh-quality v0.4.0 (<workspace>\crates\rmesh-quality)
+│   │   │   ├── rmesh-core v0.4.0 (<workspace>\crates\rmesh-core)
+│   │   │   ├── rmesh-geometry v0.4.0 (<workspace>\crates\rmesh-geometry) (*)
+│   │   │   └── rmesh-topology v0.4.0 (<workspace>\crates\rmesh-topology) (*)
+│   │   └── rmesh-topology v0.4.0 (<workspace>\crates\rmesh-topology) (*)
+│   ├── rmesh-refine v0.4.0 (<workspace>\crates\rmesh-refine)
+│   │   ├── rmesh-cdt v0.4.0 (<workspace>\crates\rmesh-cdt) (*)
+│   │   ├── rmesh-core v0.4.0 (<workspace>\crates\rmesh-core)
+│   │   ├── rmesh-geometry v0.4.0 (<workspace>\crates\rmesh-geometry) (*)
+│   │   ├── rmesh-hybrid v0.4.0 (<workspace>\crates\rmesh-hybrid) (*)
+│   │   └── rmesh-predicates v0.4.0 (<workspace>\crates\rmesh-predicates) (*)
+│   └── rmesh-topology v0.4.0 (<workspace>\crates\rmesh-topology) (*)
+├── rmesh-optimize v0.4.0 (<workspace>\crates\rmesh-optimize)
+│   ├── rmesh-core v0.4.0 (<workspace>\crates\rmesh-core)
+│   ├── rmesh-geometry v0.4.0 (<workspace>\crates\rmesh-geometry) (*)
+│   ├── rmesh-predicates v0.4.0 (<workspace>\crates\rmesh-predicates) (*)
+│   ├── rmesh-quality v0.4.0 (<workspace>\crates\rmesh-quality) (*)
+│   └── rmesh-topology v0.4.0 (<workspace>\crates\rmesh-topology) (*)
+├── rmesh-predicates v0.4.0 (<workspace>\crates\rmesh-predicates) (*)
+├── rmesh-quality v0.4.0 (<workspace>\crates\rmesh-quality) (*)
+├── rmesh-refine v0.4.0 (<workspace>\crates\rmesh-refine) (*)
 ├── solidcore v1.0.1 (https://github.com/tangency-labs/solidcore.git?rev=c5a2d69c0feb71427bc110ec65b7d39cd4531b9b#c5a2d69c)
 │   ├── solidcore-blend v1.0.1 (https://github.com/tangency-labs/solidcore.git?rev=c5a2d69c0feb71427bc110ec65b7d39cd4531b9b#c5a2d69c)
 │   │   ├── solidcore-kernel v1.0.1 (https://github.com/tangency-labs/solidcore.git?rev=c5a2d69c0feb71427bc110ec65b7d39cd4531b9b#c5a2d69c)

@@ -3,7 +3,7 @@ resolver = "3"
 
 [package]
 name = "rmesh-cad"
-version = "0.2.0"
+version = "0.5.0"
 edition = "2024"
 license = "Apache-2.0"
 publish = false
@@ -23,3 +23,4 @@ rmesh-quality = { path = "../../crates/rmesh-quality" }
 rmesh-geometry = { path = "../../crates/rmesh-geometry" }
 solidcore-ops = { git = "https://github.com/tangency-labs/solidcore.git", rev = "c5a2d69c0feb71427bc110ec65b7d39cd4531b9b" }
 rmesh-optimize = { path = "../../crates/rmesh-optimize" }
+rmesh-predicates = { path = "../../crates/rmesh-predicates" }

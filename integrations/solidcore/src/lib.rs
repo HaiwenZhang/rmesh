@@ -158,6 +158,14 @@ impl Skin {
     }
 }
 pub fn tessellate(part: &Part, chord: f64, size: Option<f64>) -> Result<Skin> {
+    tessellate_sized(part, chord, size, None)
+}
+pub fn tessellate_sized(
+    part: &Part,
+    chord: f64,
+    size: Option<f64>,
+    sizing: Option<&geometry::Sizing>,
+) -> Result<Skin> {
     let b = &part.solid.brep;
     let extent = rmesh_geometry::distance2(part.bounds.0, part.bounds.1).sqrt();
     let mut spec = MeshSpec::chord(chord);
@@ -167,8 +175,17 @@ pub fn tessellate(part: &Part, chord: f64, size: Option<f64>) -> Result<Skin> {
     } else {
         PlanarFaces::Compact
     };
-    let (plan, stats) = solidcore_tess::mesh_with_planar(b, &spec, mode, extent, None)
-        .map_err(|e| format!("meshing: {e}"))?;
+    let callback = sizing.map(|field| move |v: solidcore_record::Vec3| field.at(v.into()));
+    let (plan, stats) = solidcore_tess::mesh_with_planar(
+        b,
+        &spec,
+        mode,
+        extent,
+        callback
+            .as_ref()
+            .map(|f| f as &(dyn Fn(solidcore_record::Vec3) -> f64 + Sync)),
+    )
+    .map_err(|e| format!("meshing: {e}"))?;
     if !stats.unmeshed.is_empty()
         || !stats.lenient.is_empty()
         || !stats.unsampled_edges.is_empty()
@@ -222,6 +239,9 @@ pub fn tessellate(part: &Part, chord: f64, size: Option<f64>) -> Result<Skin> {
 }
 pub fn sample(kind: &str) -> Result<String> {
     use solidcore_step::write::product::{Header, solidcore_bodies};
+    if kind == "assembly" {
+        return assembly::example();
+    }
     let body = match kind {
         "block" => solidcore_ops::make_box([0.; 3], [10., 20., 30.]),
         "cylinder" => solidcore_ops::make_cylinder([0.; 3], 5., 20.),
@@ -231,3 +251,5 @@ pub fn sample(kind: &str) -> Result<String> {
     solidcore_bodies(&[(kind, &body)], &Header::default())
         .map_err(|e| format!("STEP writer: {e:?}"))
 }
+pub mod assembly;
+pub mod geometry;

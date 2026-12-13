@@ -46,3 +46,13 @@ path = "../../tests/hybrid.rs"
 [[test]]
 name = "volume"
 path = "../../tests/volume.rs"
+[[test]]
+name="v04"
+path="../../tests/v04.rs"
+[[test]]
+name = "v05"
+path = "../../tests/v05.rs"
+
+[[test]]
+name = "v06"
+path = "../../tests/v06.rs"

@@ -11,3 +11,5 @@ workspace = true
 rmesh-core = { path = "../rmesh-core" }
 rmesh-hybrid = { path = "../rmesh-hybrid" }
 rmesh-extrude = { path = "../rmesh-extrude" }
+rmesh-cdt = { path = "../rmesh-cdt" }
+rmesh-geometry = { path = "../rmesh-geometry" }

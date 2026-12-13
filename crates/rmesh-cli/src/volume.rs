@@ -7,7 +7,7 @@ pub fn run(input: &str, out: &str, opt: Options) -> Result<()> {
             "cdt3 uses --max-volume or --local, not uniform subdivision or smoothing".into(),
         );
     }
-    let s = rmesh_io::read_surface(&fs::read_to_string(input)?)?;
+    let s = rmesh_io::load_surface(input)?;
     let budget = opt.budget.unwrap_or(256);
     let local = opt
         .local
@@ -39,10 +39,42 @@ pub fn run(input: &str, out: &str, opt: Options) -> Result<()> {
             global
         }
     };
-    if opt.flip_passes.is_some() && opt.flip_target.is_none() {
+    if opt.angle_budget.is_some() && opt.angle.is_none() {
+        return Err("--angle-budget requires --dihedral".into());
+    }
+    if opt.flip_passes.is_some() && opt.flip_target.is_none() && opt.angle.is_none() {
         return Err("--flip-passes needs --flip-target".into());
     }
-    let mut v = rmesh_refine::adaptive::refine(&s, budget, opt.max_ratio, limit_at)?;
+    let mut v = if opt.strict {
+        if opt.max_ratio.is_some()
+            || opt.max_volume.is_some()
+            || local.is_some()
+            || opt.flip_target.is_some()
+            || opt.angle.is_some()
+        {
+            return Err("fixed faces mode cannot modify constraints or flip cells".into());
+        }
+        s.preserve_facets(budget)?
+    } else {
+        rmesh_refine::adaptive::refine(&s, budget, opt.max_ratio, limit_at)?
+    };
+    if let Some(deg) = opt.relax {
+        if opt.flip_target.is_some()
+            || opt.angle.is_some()
+            || opt.max_volume.is_some()
+            || opt.max_ratio.is_some()
+            || local.is_some()
+        {
+            return Err("use --relax-delaunay without sizing or non-Delaunay optimization".into());
+        }
+        let (mesh, moves) = rmesh_optimize::relax_delaunay(&v.mesh, deg, 12)?;
+        println!(
+            "legal moves={moves} angle violations {} -> {}",
+            rmesh_quality::angle_violations(&v.mesh, deg)?,
+            rmesh_quality::angle_violations(&mesh, deg)?
+        );
+        v.mesh = mesh;
+    }
     if let Some(target) = opt.flip_target {
         let (optimized, stats) = rmesh_optimize::remove_slivers_with(
             &v.mesh,
@@ -67,6 +99,41 @@ pub fn run(input: &str, out: &str, opt: Options) -> Result<()> {
         );
         v.mesh = optimized;
     }
+    if let Some(deg) = opt.angle {
+        let old = rmesh_quality::inspect(&v.mesh)?.min_quality;
+        let accept = |p: [[f64; 3]; 4], vol: f64| {
+            rmesh_quality::mean_ratio(&p).is_ok_and(|q| q >= old)
+                && rmesh_geometry::centroid(&p).is_some_and(|x| vol <= limit_at(x) * (1. + 1e-12))
+                && opt
+                    .max_ratio
+                    .is_none_or(|b| rmesh_refine::adaptive::radius_edge(p) <= b * (1. + 1e-12))
+        };
+        let (m, stats) =
+            rmesh_optimize::improve_dihedrals(&v.mesh, deg, opt.flip_passes.unwrap_or(12), accept)?;
+        let n = m.points().len();
+        v.mesh = match opt.angle_budget {
+            Some(b) if b > 0 && stats.after > 0 => {
+                rmesh_optimize::repair_angles_with(&m, deg, b, accept)?
+            }
+            _ => m,
+        };
+        println!(
+            "dihedral violations {} -> {} added={}",
+            stats.before,
+            rmesh_quality::angle_violations(&v.mesh, deg)?,
+            v.mesh.points().len() - n
+        );
+    }
+    if let Some(margin) = opt.angle_floor {
+        let n = rmesh_quality::angle_violations(&v.mesh, margin)?;
+        if n != 0 {
+            return Err(format!("{n} cells violate the {margin} degree angular margin").into());
+        }
+    }
+    println!(
+        "dihedral_degrees={:?}",
+        rmesh_quality::angle_range(&v.mesh)?
+    );
     let m = &v.mesh;
     let report = rmesh_quality::inspect(m)?;
     let mut data = Vec::new();

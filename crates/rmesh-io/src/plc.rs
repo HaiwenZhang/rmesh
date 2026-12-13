@@ -7,6 +7,9 @@ use std::{
 };
 /// OBJ triangle subset: positive, one-based vertex indices and optional numeric groups.
 pub fn read_surface(text: &str) -> Result<Surface> {
+    obj(text)?.closed()
+}
+pub(super) fn obj(text: &str) -> Result<super::soup::Sheet> {
     let mut p = Vec::new();
     let mut faces = Vec::new();
     let mut tag = 1;
@@ -44,7 +47,7 @@ pub fn read_surface(text: &str) -> Result<Surface> {
             _ => return Err(err()),
         }
     }
-    Surface::new(p, faces).map_err(invalid)
+    Ok(super::soup::Sheet { points: p, faces })
 }
 /// Write surface patches as dimension-2 physical groups; the volume has tag 1.
 pub fn volume_msh(v: &Volume, mut w: impl Write) -> Result<()> {

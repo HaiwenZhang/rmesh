@@ -1,5 +1,7 @@
 //! Incremental Delaunay triangulation with an explicit convex hull.
-//! The conflict search scans every current cell. Intended for small point sets.
+//! Batch 3D insertion walks face adjacency and traverses the local conflict component.
+mod local;
+pub use local::Incremental;
 use rmesh_core::{Mesh, Point, Result, TetMesh, TriMesh, check_points};
 use rmesh_predicates::{in_open_sphere, incircle, orient2d, orient3d, orientation_sign};
 use std::collections::BTreeMap;
@@ -50,7 +52,43 @@ pub fn triangulate(p: Vec<Point>) -> Result<TriMesh> {
     build(p)
 }
 pub fn tetrahedralize(p: Vec<Point>) -> Result<TetMesh> {
-    build(p)
+    local::generate(p)
+}
+
+/// Morton order improves point location locality. The returned connectivity
+/// uses the original node IDs. Ties on cospherical sets may differ.
+pub fn tetrahedralize_morton(points: Vec<Point>) -> Result<TetMesh> {
+    check_points(&points, false)?;
+    let lo: Point =
+        std::array::from_fn(|i| points.iter().map(|p| p[i]).fold(f64::INFINITY, f64::min));
+    let hi: Point = std::array::from_fn(|i| {
+        points
+            .iter()
+            .map(|p| p[i])
+            .fold(f64::NEG_INFINITY, f64::max)
+    });
+    let mut order: Vec<_> = (0..points.len()).collect();
+    order.sort_by_cached_key(|&j| {
+        let v: [u64; 3] = std::array::from_fn(|k| {
+            if hi[k] == lo[k] {
+                0
+            } else {
+                ((points[j][k] - lo[k]) / (hi[k] - lo[k]) * 65536.).min(65535.) as u64
+            }
+        });
+        let mut code = 0u64;
+        for k in (0..16).rev() {
+            for x in v {
+                code = 2 * code + ((x >> k) & 1);
+            }
+        }
+        code
+    });
+    let m = tetrahedralize(order.iter().map(|&i| points[i]).collect())?;
+    TetMesh::new(
+        points,
+        m.cells().iter().map(|t| t.map(|i| order[i])).collect(),
+    )
 }
 
 type Hull<const N: usize> = BTreeMap<[usize; N], ([usize; N], usize)>;

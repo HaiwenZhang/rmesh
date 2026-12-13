@@ -117,120 +117,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4566d79b1fa17cb1520b5ec00f8d8865b2121b8e2e27a6ebbac504f45d86eb36"
 
 [[package]]
-name = "rmesh-cad"
-version = "0.2.0"
-dependencies = [
- "rmesh-cdt",
- "rmesh-geometry",
- "rmesh-io",
- "rmesh-optimize",
- "rmesh-quality",
- "rmesh-refine",
- "solidcore",
- "solidcore-ops",
- "solidcore-record",
- "solidcore-step",
- "solidcore-tess",
-]
-
-[[package]]
-name = "rmesh-cdt"
-version = "0.3.1"
-dependencies = [
- "rmesh-core",
- "rmesh-delaunay",
- "rmesh-geometry",
- "rmesh-predicates",
- "rmesh-topology",
-]
-
-[[package]]
-name = "rmesh-core"
-version = "0.3.1"
-
-[[package]]
-name = "rmesh-delaunay"
-version = "0.3.1"
-dependencies = [
- "rmesh-core",
- "rmesh-predicates",
-]
-
-[[package]]
-name = "rmesh-geometry"
-version = "0.3.1"
-dependencies = [
- "rmesh-core",
- "rmesh-predicates",
-]
-
-[[package]]
-name = "rmesh-hybrid"
-version = "0.3.1"
-dependencies = [
- "rmesh-core",
- "rmesh-geometry",
- "rmesh-predicates",
- "rmesh-quality",
- "rmesh-topology",
-]
-
-[[package]]
-name = "rmesh-io"
-version = "0.3.1"
-dependencies = [
- "rmesh-cdt",
- "rmesh-core",
- "rmesh-geometry",
- "rmesh-hybrid",
- "rmesh-topology",
-]
-
-[[package]]
-name = "rmesh-optimize"
-version = "0.3.1"
-dependencies = [
- "rmesh-core",
- "rmesh-geometry",
- "rmesh-quality",
- "rmesh-topology",
-]
-
-[[package]]
-name = "rmesh-predicates"
-version = "0.3.1"
-dependencies = [
- "rmesh-core",
-]
-
-[[package]]
-name = "rmesh-quality"
-version = "0.3.1"
-dependencies = [
- "rmesh-core",
- "rmesh-geometry",
- "rmesh-topology",
-]
-
-[[package]]
-name = "rmesh-refine"
-version = "0.3.1"
-dependencies = [
- "rmesh-cdt",
- "rmesh-core",
- "rmesh-geometry",
- "rmesh-hybrid",
- "rmesh-predicates",
-]
-
-[[package]]
-name = "rmesh-topology"
-version = "0.3.1"
-dependencies = [
- "rmesh-core",
-]
-
-[[package]]
 name = "num-traits"
 version = "0.2.19"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -275,6 +161,123 @@ checksum = "22e18b0f0062d30d4230b2e85ff77fdfe4326feb054b9783a3460d8435c8ab91"
 dependencies = [
  "crossbeam-deque",
  "crossbeam-utils",
+]
+
+[[package]]
+name = "rmesh-cad"
+version = "0.5.0"
+dependencies = [
+ "rmesh-cdt",
+ "rmesh-geometry",
+ "rmesh-io",
+ "rmesh-optimize",
+ "rmesh-predicates",
+ "rmesh-quality",
+ "rmesh-refine",
+ "solidcore",
+ "solidcore-ops",
+ "solidcore-record",
+ "solidcore-step",
+ "solidcore-tess",
+]
+
+[[package]]
+name = "rmesh-cdt"
+version = "0.6.0"
+dependencies = [
+ "rmesh-core",
+ "rmesh-delaunay",
+ "rmesh-geometry",
+ "rmesh-predicates",
+ "rmesh-topology",
+]
+
+[[package]]
+name = "rmesh-core"
+version = "0.6.0"
+
+[[package]]
+name = "rmesh-delaunay"
+version = "0.6.0"
+dependencies = [
+ "rmesh-core",
+ "rmesh-predicates",
+]
+
+[[package]]
+name = "rmesh-geometry"
+version = "0.6.0"
+dependencies = [
+ "rmesh-core",
+ "rmesh-predicates",
+]
+
+[[package]]
+name = "rmesh-hybrid"
+version = "0.6.0"
+dependencies = [
+ "rmesh-core",
+ "rmesh-geometry",
+ "rmesh-predicates",
+ "rmesh-quality",
+ "rmesh-topology",
+]
+
+[[package]]
+name = "rmesh-io"
+version = "0.6.0"
+dependencies = [
+ "rmesh-cdt",
+ "rmesh-core",
+ "rmesh-geometry",
+ "rmesh-hybrid",
+ "rmesh-refine",
+ "rmesh-topology",
+]
+
+[[package]]
+name = "rmesh-optimize"
+version = "0.6.0"
+dependencies = [
+ "rmesh-core",
+ "rmesh-geometry",
+ "rmesh-predicates",
+ "rmesh-quality",
+ "rmesh-topology",
+]
+
+[[package]]
+name = "rmesh-predicates"
+version = "0.6.0"
+dependencies = [
+ "rmesh-core",
+]
+
+[[package]]
+name = "rmesh-quality"
+version = "0.6.0"
+dependencies = [
+ "rmesh-core",
+ "rmesh-geometry",
+ "rmesh-topology",
+]
+
+[[package]]
+name = "rmesh-refine"
+version = "0.6.0"
+dependencies = [
+ "rmesh-cdt",
+ "rmesh-core",
+ "rmesh-geometry",
+ "rmesh-hybrid",
+ "rmesh-predicates",
+]
+
+[[package]]
+name = "rmesh-topology"
+version = "0.6.0"
+dependencies = [
+ "rmesh-core",
 ]
 
 [[package]]

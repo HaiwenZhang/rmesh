@@ -44,4 +44,5 @@ pub fn smooth<const N: usize>(m: &Mesh<N>) -> Result<Mesh<N>> {
     Mesh::new(p, m.cells().to_vec())
 }
 mod flips;
-pub use flips::{FlipStats, remove_slivers, remove_slivers_with};
+pub use flips::{FlipStats, improve_dihedrals, remove_slivers, remove_slivers_with};
+pub use flips::{relax_delaunay, repair_angles_with, repair_interior};

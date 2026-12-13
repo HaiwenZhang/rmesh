@@ -155,3 +155,9 @@ mod plc;
 pub use plc::{read_surface, volume_msh};
 
 pub use reader::{MshDocument, MshElement, MshTags};
+mod soup;
+pub use soup::{Sheet, load_sheet, load_surface, ply, stl};
+pub mod model;
+mod model_ops;
+pub mod wire;
+pub use model_ops::Midpoints;

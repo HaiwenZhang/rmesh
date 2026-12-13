@@ -3,7 +3,8 @@
 *.toml text eol=lf
 Cargo.lock text eol=lf
 *.step text eol=lf
-*.msh text eol=lf
+*.msh text=auto eol=lf
+integrations/solidcore/examples/mapped.msh binary
 *.csv text eol=lf
 *.vtk text eol=lf
 *.obj text eol=lf

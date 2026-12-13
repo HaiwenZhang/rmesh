@@ -14,3 +14,4 @@ rmesh-quality = { path = "../rmesh-quality" }
 rmesh-geometry = { path = "../rmesh-geometry" }
 
 
+rmesh-predicates = { path = "../rmesh-predicates" }

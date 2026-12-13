@@ -14,3 +14,4 @@ rmesh-topology = { path = "../rmesh-topology" }
 rmesh-geometry = { path = "../rmesh-geometry" }
 rmesh-hybrid = { path = "../rmesh-hybrid" }
 rmesh-cdt = { path = "../rmesh-cdt" }
+rmesh-refine = { path = "../rmesh-refine" }

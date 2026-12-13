@@ -1,5 +1,7 @@
 # rmesh × SolidCore 开发计划
 
+> 当前 0.3.0 预览已实现一部分后续阶段，包括刚性装配、共享面、曲率场和 Tet10 回投。使用范围和保留限制以 [CAD 说明](../integrations/solidcore/README.md) 为准，下文为原始计划与首轮进展。
+
 **状态**　首轮集成已落地，见 [rmesh-cad 使用说明](../integrations/solidcore/README.md)。其余条目保留为开发计划  
 **基线**　2026-12-13 · rmesh 0.3.0 · Rust 2024 · Apache-2.0  
 **目标**　让一个带孔、带边界分组的 STEP 零件经 SolidCore 曲面离散和现有 rmesh 体剖分后，直接得到可供 FEM 和 FVM 使用的网格。几何内核选定 [SolidCore](https://github.com/tangency-labs/solidcore)，直接使用上游几何与曲面网格能力，不另行开发几何内核、曲线采样器或曲面三角化器。

@@ -58,3 +58,58 @@ pub fn uniform<const N: usize>(mesh: &Mesh<N>) -> Result<Mesh<N>> {
 mod mixed;
 pub use mixed::hybrid;
 pub mod adaptive;
+
+/// Conforming all-hex barycentric subdivision. Every tetrahedron contributes
+/// four trilinear hexes. No external topology or geometric projection is used.
+pub fn all_hex(mesh: &rmesh_core::TetMesh) -> Result<rmesh_hybrid::HybridMesh> {
+    hex_subdivision(mesh).map(|(m, _)| m)
+}
+pub type CenterMap = BTreeMap<Vec<usize>, usize>;
+/// New node ID by sorted set of source corner indices, for label inheritance.
+pub fn hex_subdivision(
+    mesh: &rmesh_core::TetMesh,
+) -> Result<(rmesh_hybrid::HybridMesh, CenterMap)> {
+    use rmesh_hybrid::{Cell, HybridMesh};
+    let mut points = mesh.points().to_vec();
+    let mut ids = BTreeMap::new();
+    let mut center = |v: &[usize]| {
+        let mut key = v.to_vec();
+        key.sort_unstable();
+        *ids.entry(key.clone()).or_insert_with(|| {
+            let q = std::array::from_fn(|j| {
+                key.iter().map(|&i| mesh.points()[i][j]).sum::<f64>() / key.len() as f64
+            });
+            points.push(q);
+            points.len() - 1
+        })
+    };
+    let mut cells = Vec::new();
+    for &[a, b, c, d] in mesh.cells() {
+        if orient3d(
+            mesh.points()[a],
+            mesh.points()[b],
+            mesh.points()[c],
+            mesh.points()[d],
+        ) <= 0.
+        {
+            return Err("inverted source tetrahedron");
+        }
+        let o = center(&[a, b, c, d]);
+        for [u, v, w, x] in [[a, b, c, d], [b, a, d, c], [c, d, a, b], [d, c, b, a]] {
+            cells.push(Cell::Hexahedron([
+                u,
+                center(&[u, v]),
+                center(&[u, v, w]),
+                center(&[u, w]),
+                center(&[u, x]),
+                center(&[u, v, x]),
+                o,
+                center(&[u, w, x]),
+            ]));
+        }
+    }
+    Ok((HybridMesh::new(points, cells)?, ids))
+}
+
+mod aligned;
+pub use aligned::aligned_hex;

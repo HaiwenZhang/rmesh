@@ -1,37 +1,68 @@
-# rmesh CAD 0.2.0 · SolidCore 集成预览
+# rmesh CAD 0.5.0 · SolidCore 集成预览
 
 这是与 rmesh 并列的 CAD 命令行入口。使用 [SolidCore 固定提交](https://github.com/tangency-labs/solidcore/tree/c5a2d69c0feb71427bc110ec65b7d39cd4531b9b) 的 STEP、几何和分析曲面网格接口。spade 只由 SolidCore 依赖。体网格沿用 rmesh 的共形 Delaunay 和细化逻辑。
 
-## 精细圆柱验收
+## 0.5.0 装配
 
-[精细网格](examples/cylinder-fine.msh) · [带编号的 FVM 面表](examples/cylinder-fine.csv) · [实测及依赖](verification.txt)
+[运行命令、限制与验证](../../docs/v0.6.md) · [部分接触 STEP](examples/partial.step) · [共享界面网格](../../examples/generated/v06/contact.msh)
 
-在 Windows 解压目录使用下列命令复现。源码目录则用 target/release/rmesh-cad.exe。
+复用同一实体的离散结果，分组处理间隔明确的零件。支持轴对齐八顶点长方体的部分接触，每面须有两个同源三角形。样例中两个区域的公共面积为 450 mm²。合成的千实例测试位于 tests/v05.rs。
+
+## 0.4.0 验收
+
+[可复现命令与限制](../../docs/v0.5.md) · [圆柱](examples/cylinder-angle8.msh) · [面表](examples/cylinder-angle8.csv) · [映射装配 STEP](examples/mapped.step) · [二进制网格](examples/mapped.msh)
+
+精细圆柱的最低平均比为 0.111299，二面角范围为 8.006° 至 165.494°。--repair 由两阶段共用，--min-dihedral 8 在导出前检查线性四面体。assembly 现在支持 MAPPED_ITEM 刚体实例，volume 与 assembly 可用 --binary 写出二进制 MSH 4.1。
+
+## 常用命令
+
+本页命令以集成目录为当前目录。Windows 包在项目根目录提供两个 EXE，进入 integrations/solidcore 后将 $c 设置为 ../../rmesh-cad.exe。输出必须使用新文件名。
 
 ```powershell
-.\rmesh-cad.exe volume examples/cylinder.step my-fine.msh --chord 0.01 --size 6 --max-volume 4 --budget 60 --flip-target 0.1 --min-quality 0.06 --max-volume-error 0.005 --faces my-fine.csv
+$c = if (Test-Path .\target\release\rmesh-cad.exe) { ".\target\release\rmesh-cad.exe" } else { "..\..\rmesh-cad.exe" }
+& $c sample assembly pair.step
+& $c assembly pair.step pair.msh
+& $c surface examples/cylinder.step field.obj --size 6 --curvature 25 --chord 0.25 --field "5,0,10,2,1"
+& $c volume examples/cylinder.step projected.msh --size 6 --chord 0.25 --max-volume 15 --order2 --project --flip-target 0.45 --max-volume-error 0.0001
+& $c volume examples/cylinder.step repaired.msh --chord 0.01 --size 6 --max-volume 4 --budget 60 --min-quality 0.1 --flip-target 0.1 --max-volume-error 0.005 --repair 128 --dihedral 8 --min-dihedral 8 --faces repaired.csv
 ```
 
-|指标|翻转前|翻转后|
+### 固定边界下的质量修复（0.2 与 0.3 历史记录）
+
+[修复后网格](examples/cylinder-repaired.msh) · [FVM 面表](examples/cylinder-repaired.csv) · [旧版对照](examples/cylinder-fine.msh) · [验证记录](verification.txt)
+
+|同一精细圆柱|0.2.0|0.3.0 加点和二面角优化后|
 |---|---:|---:|
-|节点数|2311|2311|
-|四面体数|5830|5740|
-|边界三角面数|4522|4522|
-|最低平均比|2.7242 × 10⁻¹¹|0.061762|
-|平均比低于 1e-6|76|0|
-|平均比低于 0.1|159|53|
-|相对 CAD 体积误差|0.20336%|0.20336%|
+|节点 / 四面体|2311 / 5740|2332 / 5800|
+|有向边界三角形|4522|4522|
+|最低平均比|0.061762|0.100707|
+|平均比低于 0.1|53|0|
+|最小 / 最大内部二面角|1.434° / 177.292°|4.925° / 172.928°|
+|有二面角超出 8° 至 172°|346|69|
+|相对体积误差|0.20336%|0.20336%|
 
-在同一次生成的结果上进行 9 轮局部优化，接受 8 次 2→3、98 次 3→2、8 次 4→4 翻转。每个操作保持局部有向边界，三组边界标签 74、78、82 的面数分别为 4154、184、184。优化不移动节点。最终最大单元体积约 3.839 mm³。两次运行的 MSH 与 CSV 分别逐字节相同。
+修复时增加 21 个内部点。自动回归按节点坐标、定向面与物理编号逐项比较了新旧边界。--repair 是允许额外增加的内部点数上限，默认 0，独立于边界恢复的 --budget。在原翻转停滞后，尝试体内和从边界向内的候选点，生长可见空腔，只有成功通过局部检查才重连。--dihedral 是改善目标，保护之前的最低平均比，但不承诺每个角都达标。--min-quality 是强制门槛。翻转及额外加点均可能失去严格 Delaunay 性质。
 
-**目标和门槛不同。** 0.1 是优化目标，0.06 是强制导出下限。此案例仍有 53 个单元未达到目标。将 --min-quality 改成 0.1 会拒绝导出。翻转仅保证接受的局部最差平均比改善，不保证严格 Delaunay 空球性质、满足任意角度要求或消除所有薄片。需要保持原剖分时使用 --flip-passes 0，质量检查仍生效。
+### STEP 装配和材料
+
+[双材料 STEP](examples/assembly.step) 和 [MSH 4.1](examples/assembly.msh) 由两个相邻单位立方体组成。assembly 处理多实体和通过 ITEM_DEFINED_TRANSFORMATION 关联的刚性层级。读取几何和坐标系使用 SolidCore。将同一坐标的节点统一为一个 ID，对具有相同顶点集、相同轮廓且严格共面的接触面使用一致三角化。全体区域一起恢复边界，跨面时根据相邻区域对传播材料编号。每个接口只写一份，保留两侧所属组。每个区域用实例序号、STEP 项号与可取得的材料名或体名命名。
+
+装配不执行任意布尔切分，不处理重叠零件、上述长方体以外部分重合且未预分割的面、柔性装配、缩放、镜像和非匹配网格。几何缝合依靠浮点坐标严格重合，不做基于任意距离的自动焊接。装配命令只提供线性 4.1 输出。inspect 显示的是定义的局部包围盒和装配相关记录数，不能把记录数当作实例数。
+
+### 尺寸场、二阶与投影
+
+- --field X,Y,Z,R,H 可以多次提供。球内目标 H，球外按距离以 0.3 斜率过渡，多个场和 --size 取较小值。--curvature DEG 从 SolidCore 取得每面一个内部采样点的两主曲率，按最大绝对曲率估算弦长并扩展到边中点样本，以 0.25 斜率传播。两者需 --size，作用于表面离散，不是连续曲率上界或体内误差估计器。
+- --msh41 输出线性 4.1 ASCII。--order2 自动启用 4.1，将 Tri3、Tet4 升级为 Tri6、Tet10，共用中边节点。--project 仅用于二阶，使用 SolidCore 在裁剪面或多个关联面的公共边上找最近点。若缺少归属或改动超过公差则拒绝。没有移动全部原始角点，不接受二阶网格同时输出线性面 CSV。
+- 每个 Tet10 的 Jacobian 行列式是关于参考坐标的三次多项式。使用 20 个 Bernstein 系数的浮点下界检测，无法确认正性时拒绝。用系数积分计算曲边体积。--min-quality 和 --max-volume 针对线性母网格，--max-volume-error 核对实际输出的总体积。无法用总体积保证局部 CAD 偏差。
+- [投影圆柱](examples/cylinder10.msh) 共 944 个二阶节点、408 个 Tet10。510 个边节点坐标发生变化。实际体积约 1570.683773 mm³，与 CAD 的差约 0.00717%。同一组参数去掉 --flip-target 0.45 时，存在无法通过 Jacobian 检查的候选，测试要求拒绝输出。
+- --preserve-faces 锁定上游生成的三角壳，禁止分裂其原三角形。只适用于通过保面检查的构型，不与改变约束的体加密及后处理组合。
 
 ## Windows x64 上使用
 
-在解压目录运行以下命令。输出文件必须尚不存在，输出目录必须存在。所有生成坐标为毫米，面积为平方毫米，体积为立方毫米。
+在集成目录运行以下命令，源码目录用上文的 $c 替换可执行路径。输出文件必须尚不存在，输出目录必须存在。所有生成坐标为毫米，面积为平方毫米，体积为立方毫米。
 
 ```powershell
-$cad = ".\rmesh-cad.exe"
+$cad = $c
 & $cad inspect tests/fixtures/block.step
 & $cad surface tests/fixtures/block.step my-block.obj
 & $cad volume tests/fixtures/block.step my-block.msh --faces my-block.csv
@@ -80,13 +111,6 @@ $cad = ".\target\release\rmesh-cad.exe"
 
 - 手写长方体 STEP 与 SolidCore 写出的样件分别测试。手写样件为 10 × 20 × 30 mm，六面源编号 43、70、89、104、119、130。默认 17 个四面体，总体积 6000 mm³，总面积 2200 mm²。--size 10 的样例为 44 个四面体。
 - 圆柱半径 5 mm、高 20 mm。粗网格 cylinder.msh 使用上面的粗网格参数，442 个四面体，最低平均比约 0.123，离散体积约 1526.11 mm³。相对 CAD 体积约有 2.845% 的误差。该演示用于验证接口，未达到精细几何验收标准。忽略 --max-volume 可能出现近零质量单元。
-- 接受 UTF-8 文本 STEP 的上游可识别子集，只导出单个直接关联明确长度单位的独立实体。检测到重复 ID、上游拒绝项、未知单位、多个实体、装配实例记录或缺失面时不生成部分网格。inspect 可报告多个实体，未实现装配展开、实例定位和多材料。
-- 读取与焊接不保证支持任意工业 CAD。尚无曲面回投重建、任意形状的误差认证或 CAD 编辑后持久拓扑命名。STEP 编号可能因重新保存文件而改变。面积与体积报告仅是检查项。现有体算法仍扫描全部单元，先用小模型验证。
-- MSH 组保真路径仅适用于配套 rmesh 的 msh2/msh3 到 .msh 且没有改变拓扑或平滑的转换。其他几何处理不承诺继承原始编号与场数据。
-
-
-## 性能与风险
-
-旧版同一精细圆柱曾耗时约 192 秒。本版两次完整 Release 命令在本机分别约 6.04 秒和 5.88 秒，包含 STEP 导入、离散、体剖分、质量优化、MSH 和 CSV 写出。历史结果是单次记录，不能作为通用加速比。新版本仍逐个扫描四面体寻找冲突，数据规模扩大后成本可能很高。表面网格与 CAD 的全局最大偏差未认证。
-
-两套工作区均保留独立锁文件，SolidCore 固定版本不变。rmesh 没有直接依赖 spade。
+- 接受 UTF-8 文本 STEP 的上游可识别子集，surface 和 volume 只导出单个直接关联明确长度单位的独立实体。检测到重复 ID、上游拒绝项、未知单位、多个实体、装配实例记录或缺失面时不生成部分网格。多实体使用 assembly 命令，详见上文。
+- 读取与焊接不保证支持任意工业 CAD。尚无完整 CAD 曲面重建、任意形状的误差认证或 CAD 编辑后持久拓扑命名。STEP 编号可能因重新保存文件而改变。面积与体积报告仅是检查项。冲突搜索已局部化，但每次边界恢复仍要核查全局约束。
+- MSH 4.1 的实体组和节点映射可经 msh41 往返，支持周期配对及三类结果场往返，未覆盖分区信息。

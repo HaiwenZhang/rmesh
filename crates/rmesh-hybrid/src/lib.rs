@@ -151,6 +151,9 @@ fn metric(points: &[Point], cell: &Cell) -> Result<Metric> {
         };
         return Ok(Metric { measure, quality });
     }
+    if matches!(cell, Cell::Prism(_)) {
+        return wedge(&p);
+    }
     let center = centroid(&p).ok_or("empty cell")?;
     let mut measure = 0.;
     let mut area = 0.;
@@ -193,5 +196,46 @@ fn metric(points: &[Point], cell: &Cell) -> Result<Metric> {
     Ok(Metric {
         measure,
         quality: quality.min(1.),
+    })
+}
+
+// The wedge map has an affine Jacobian determinant in the triangular
+// coordinates and a quadratic in z. Test all three corner polynomials,
+// including any internal minimum, and integrate exactly with Simpson's rule.
+fn wedge(v: &[Point]) -> Result<Metric> {
+    let mut sum = 0.;
+    for i in 0..3 {
+        let jac = |t: f64| {
+            let at = |j: usize| -> Point {
+                std::array::from_fn(|k| v[j][k] + t * (v[j + 3][k] - v[j][k]))
+            };
+            let u = rmesh_geometry::sub(at(1), at(0));
+            let w = rmesh_geometry::sub(at(2), at(0));
+            let d = rmesh_geometry::sub(v[i + 3], v[i]);
+            orient3d([0.; 3], u, w, d)
+        };
+        let (l, m, r) = (jac(0.), jac(0.5), jac(1.));
+        let a = 2. * (l + r - 2. * m);
+        let b = r - l - a;
+        if l <= 0.
+            || m <= 0.
+            || r <= 0.
+            || (a > 0. && b < 0. && b > -2. * a && jac(-b / (2. * a)) <= 0.)
+        {
+            return Err("folded prism layer");
+        }
+        sum += l + 4. * m + r;
+    }
+    let measure = sum / 36.;
+    let mut area = 0.;
+    for f in Cell::Prism([0, 1, 2, 3, 4, 5]).faces() {
+        let p: Vec<_> = f.iter().map(|&i| v[i]).collect();
+        for i in 1..p.len() - 1 {
+            area += distance2(vector(&[p[0], p[i], p[i + 1]])?, [0.; 3]).sqrt();
+        }
+    }
+    Ok(Metric {
+        measure,
+        quality: (measure * ((3. + 3f64.sqrt() / 2.) / area).powf(1.5) * 4. / 3f64.sqrt()).min(1.),
     })
 }
