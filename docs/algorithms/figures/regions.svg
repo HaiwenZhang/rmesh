@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="410" viewBox="0 0 1000 410" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<title>传播规则由边的语义决定</title>
+<path d="M0.000 0.000 L1000.000 0.000 L1000.000 410.000 L0.000 410.000 Z" stroke="none" stroke-width="2" fill="#f7fafc" stroke-dasharray="none"/>
+<path d="M0.000 0.000 L1000.000 0.000 L1000.000 6.000 L0.000 6.000 Z" stroke="none" stroke-width="2" fill="#00796e" stroke-dasharray="none"/>
+<text x="30" y="46" text-anchor="start" font-size="25" fill="#132e45" font-weight="700">传播规则由边的语义决定</text>
+<text x="968" y="45" text-anchor="end" font-size="17" fill="#50657b" font-weight="400">rmesh   /   04</text>
+<path d="M24.000 68.000 L496.000 68.000 L496.000 350.000 L24.000 350.000 Z" stroke="#c1d1dc" stroke-width="1" fill="#ffffff" stroke-dasharray="none"/>
+<text x="260.0" y="100" text-anchor="middle" font-size="19" fill="#00796e" font-weight="700">01   单材料与孔</text>
+<path d="M504.000 68.000 L976.000 68.000 L976.000 350.000 L504.000 350.000 Z" stroke="#c1d1dc" stroke-width="1" fill="#ffffff" stroke-dasharray="none"/>
+<text x="740.0" y="100" text-anchor="middle" font-size="19" fill="#00796e" font-weight="700">02   共享界面与嵌入线</text>
+<path d="M105.000 127.000 L405.000 127.000 L405.000 317.000 L105.000 317.000 Z" stroke="#132e45" stroke-width="3" fill="#d4f2e8" stroke-dasharray="none"/>
+<path d="M218.000 183.000 L294.000 183.000 L294.000 259.000 L218.000 259.000 Z" stroke="#c44620" stroke-width="3" fill="#ffffff" stroke-dasharray="none"/>
+<text x="255" y="226" text-anchor="middle" font-size="19" fill="#c44620" font-weight="400">孔</text>
+<text x="151" y="230" text-anchor="middle" font-size="19" fill="#00796e" font-weight="400">实体</text>
+<path d="M50 155 L157 155" stroke="#00796e" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<path d="M157.000 155.000 L145.995 150.217 L145.995 159.783 Z" stroke="#00796e" stroke-width="1" fill="#00796e" stroke-dasharray="none"/>
+<path d="M255 150 L255 201" stroke="#c44620" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<path d="M255.000 201.000 L259.783 189.995 L250.217 189.995 Z" stroke="#c44620" stroke-width="1" fill="#c44620" stroke-dasharray="none"/>
+<text x="70" y="184" text-anchor="middle" font-size="16" fill="#50657b" font-weight="400">外部</text>
+<path d="M587.000 127.000 L747.000 127.000 L747.000 317.000 L587.000 317.000 Z" stroke="#132e45" stroke-width="2" fill="#e1edfb" stroke-dasharray="none"/>
+<path d="M747.000 127.000 L907.000 127.000 L907.000 317.000 L747.000 317.000 Z" stroke="#132e45" stroke-width="2" fill="#d4f2e8" stroke-dasharray="none"/>
+<path d="M747 127 L747 317" stroke="#c44620" stroke-width="4" fill="none" stroke-dasharray="none"/>
+<path d="M790 223 L874 266" stroke="#00796e" stroke-width="3" fill="none" stroke-dasharray="6 6"/>
+<text x="668" y="186" text-anchor="middle" font-size="19" fill="#2467aa" font-weight="400">材料 A</text>
+<text x="828" y="186" text-anchor="middle" font-size="19" fill="#00796e" font-weight="400">材料 B</text>
+<path d="M696 224 L785 224" stroke="#c44620" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<path d="M785.000 224.000 L773.995 219.217 L773.995 228.783 Z" stroke="#c44620" stroke-width="1" fill="#c44620" stroke-dasharray="none"/>
+<text x="710" y="297" text-anchor="middle" font-size="19" fill="#c44620" font-weight="400">界面</text>
+<text x="843" y="297" text-anchor="middle" font-size="19" fill="#00796e" font-weight="400">测线</text>
+<text x="500" y="387" text-anchor="middle" font-size="18" fill="#50657b" font-weight="400">跨闭壳切换内外，跨材料面切换区域，穿过普通测线时保留原来的区域号。</text>
+</svg>

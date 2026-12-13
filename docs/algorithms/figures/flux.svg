@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="410" viewBox="0 0 1000 410" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<title>相同法向，中心连线不同</title>
+<path d="M0.000 0.000 L1000.000 0.000 L1000.000 410.000 L0.000 410.000 Z" stroke="none" stroke-width="2" fill="#f7fafc" stroke-dasharray="none"/>
+<path d="M0.000 0.000 L1000.000 0.000 L1000.000 6.000 L0.000 6.000 Z" stroke="none" stroke-width="2" fill="#00796e" stroke-dasharray="none"/>
+<text x="30" y="46" text-anchor="start" font-size="25" fill="#132e45" font-weight="700">相同法向，中心连线不同</text>
+<text x="968" y="45" text-anchor="end" font-size="17" fill="#50657b" font-weight="400">rmesh   /   18</text>
+<path d="M24.000 68.000 L496.000 68.000 L496.000 350.000 L24.000 350.000 Z" stroke="#c1d1dc" stroke-width="1" fill="#ffffff" stroke-dasharray="none"/>
+<text x="260.0" y="100" text-anchor="middle" font-size="19" fill="#00796e" font-weight="700">01   正交中心线</text>
+<path d="M504.000 68.000 L976.000 68.000 L976.000 350.000 L504.000 350.000 Z" stroke="#c1d1dc" stroke-width="1" fill="#ffffff" stroke-dasharray="none"/>
+<text x="740.0" y="100" text-anchor="middle" font-size="19" fill="#00796e" font-weight="700">02   斜线会混入切向温差</text>
+<path d="M92.000 128.000 L260.000 128.000 L260.000 312.000 L92.000 312.000 Z" stroke="#132e45" stroke-width="2" fill="#e1edfb" stroke-dasharray="none"/>
+<path d="M260.000 128.000 L428.000 128.000 L428.000 312.000 L260.000 312.000 Z" stroke="#132e45" stroke-width="2" fill="#d4f2e8" stroke-dasharray="none"/>
+<path d="M260 128 L260 312" stroke="#00796e" stroke-width="4" fill="none" stroke-dasharray="none"/>
+<path d="M160 220 L360 220" stroke="#c44620" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<circle cx="160" cy="220" r="4" fill="#132e45"/>
+<circle cx="360" cy="220" r="4" fill="#132e45"/>
+<text x="145" y="206" text-anchor="middle" font-size="19" fill="#132e45" font-weight="400">K</text>
+<text x="376" y="206" text-anchor="middle" font-size="19" fill="#132e45" font-weight="400">L</text>
+<path d="M260 277 L330 277" stroke="#00796e" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<path d="M330.000 277.000 L318.995 272.217 L318.995 281.783 Z" stroke="#00796e" stroke-width="1" fill="#00796e" stroke-dasharray="none"/>
+<text x="345" y="283" text-anchor="middle" font-size="19" fill="#00796e" font-weight="400">n</text>
+<path d="M572.000 128.000 L740.000 128.000 L740.000 312.000 L572.000 312.000 Z" stroke="#132e45" stroke-width="2" fill="#e1edfb" stroke-dasharray="none"/>
+<path d="M740.000 128.000 L908.000 128.000 L908.000 312.000 L740.000 312.000 Z" stroke="#132e45" stroke-width="2" fill="#d4f2e8" stroke-dasharray="none"/>
+<path d="M740 128 L740 312" stroke="#00796e" stroke-width="4" fill="none" stroke-dasharray="none"/>
+<path d="M640 260 L840 180" stroke="#c44620" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<circle cx="640" cy="260" r="4" fill="#132e45"/>
+<circle cx="840" cy="180" r="4" fill="#132e45"/>
+<text x="625" y="246" text-anchor="middle" font-size="19" fill="#132e45" font-weight="400">K</text>
+<text x="856" y="166" text-anchor="middle" font-size="19" fill="#132e45" font-weight="400">L</text>
+<path d="M740 277 L810 277" stroke="#00796e" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<path d="M810.000 277.000 L798.995 272.217 L798.995 281.783 Z" stroke="#00796e" stroke-width="1" fill="#00796e" stroke-dasharray="none"/>
+<text x="825" y="283" text-anchor="middle" font-size="19" fill="#00796e" font-weight="400">n</text>
+<path d="M640 260 L840 260" stroke="#c1d1dc" stroke-width="2" fill="none" stroke-dasharray="5 5"/>
+<path d="M840 180 L840 260" stroke="#c44620" stroke-width="2" fill="none" stroke-dasharray="5 5"/>
+<text x="859" y="227" text-anchor="middle" font-size="16" fill="#c44620" font-weight="400">Δy</text>
+<text x="500" y="387" text-anchor="middle" font-size="18" fill="#50657b" font-weight="400">对 u = y，穿过竖直面的真实法向导数为零。右图的中心差却非零，直接用两点式会产生伪通量。</text>
+</svg>

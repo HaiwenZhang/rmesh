@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="410" viewBox="0 0 1000 410" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<title>约束面恢复的二维切片</title>
+<path d="M0.000 0.000 L1000.000 0.000 L1000.000 410.000 L0.000 410.000 Z" stroke="none" stroke-width="2" fill="#f7fafc" stroke-dasharray="none"/>
+<path d="M0.000 0.000 L1000.000 0.000 L1000.000 6.000 L0.000 6.000 Z" stroke="none" stroke-width="2" fill="#00796e" stroke-dasharray="none"/>
+<text x="30" y="46" text-anchor="start" font-size="25" fill="#132e45" font-weight="700">约束面恢复的二维切片</text>
+<text x="968" y="45" text-anchor="end" font-size="17" fill="#50657b" font-weight="400">rmesh   /   07</text>
+<path d="M24.000 68.000 L496.000 68.000 L496.000 350.000 L24.000 350.000 Z" stroke="#c1d1dc" stroke-width="1" fill="#ffffff" stroke-dasharray="none"/>
+<text x="260.0" y="100" text-anchor="middle" font-size="19" fill="#00796e" font-weight="700">01   现有单元跨越约束</text>
+<path d="M504.000 68.000 L976.000 68.000 L976.000 350.000 L504.000 350.000 Z" stroke="#c1d1dc" stroke-width="1" fill="#ffffff" stroke-dasharray="none"/>
+<text x="740.0" y="100" text-anchor="middle" font-size="19" fill="#00796e" font-weight="700">02   两个半腔共用分割</text>
+<path d="M102.000 229.000 L162.000 138.000 L331.000 122.000 L418.000 229.000 L359.000 298.000 L208.000 321.000 Z" stroke="#132e45" stroke-width="2" fill="#fde6d6" stroke-dasharray="none"/>
+<path d="M162 138 L208 321" stroke="#132e45" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M331 122 L208 321" stroke="#132e45" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M331 122 L359 298" stroke="#132e45" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M102 229 L418 229" stroke="#c44620" stroke-width="4" fill="none" stroke-dasharray="7 5"/>
+<circle cx="102" cy="229" r="4" fill="#132e45"/>
+<circle cx="162" cy="138" r="4" fill="#132e45"/>
+<circle cx="331" cy="122" r="4" fill="#132e45"/>
+<circle cx="418" cy="229" r="4" fill="#132e45"/>
+<circle cx="359" cy="298" r="4" fill="#132e45"/>
+<circle cx="208" cy="321" r="4" fill="#132e45"/>
+<path d="M582.000 229.000 L642.000 138.000 L811.000 122.000 L898.000 229.000 Z" stroke="#132e45" stroke-width="2" fill="#e1edfb" stroke-dasharray="none"/>
+<path d="M582.000 229.000 L898.000 229.000 L839.000 298.000 L688.000 321.000 Z" stroke="#132e45" stroke-width="2" fill="#d4f2e8" stroke-dasharray="none"/>
+<path d="M582 229 L811 122" stroke="#2467aa" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M898 229 L688 321" stroke="#00796e" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<text x="795" y="198" text-anchor="middle" font-size="17" fill="#2467aa" font-weight="400">上腔</text>
+<text x="686" y="271" text-anchor="middle" font-size="17" fill="#00796e" font-weight="400">下腔</text>
+<path d="M582 229 L898 229" stroke="#c44620" stroke-width="4" fill="none" stroke-dasharray="none"/>
+<circle cx="582" cy="229" r="4" fill="#132e45"/>
+<circle cx="642" cy="138" r="4" fill="#132e45"/>
+<circle cx="811" cy="122" r="4" fill="#132e45"/>
+<circle cx="898" cy="229" r="4" fill="#132e45"/>
+<circle cx="839" cy="298" r="4" fill="#132e45"/>
+<circle cx="688" cy="321" r="4" fill="#132e45"/>
+<text x="500" y="387" text-anchor="middle" font-size="18" fill="#50657b" font-weight="400">橙线代表三维约束面与切片的交线。两侧须使用同一份界面三角剖分，方向相反。</text>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="410" viewBox="0 0 1000 410" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<title>相同的分界移动，两种不同的守恒结果</title>
+<path d="M0.000 0.000 L1000.000 0.000 L1000.000 410.000 L0.000 410.000 Z" stroke="none" stroke-width="2" fill="#f7fafc" stroke-dasharray="none"/>
+<path d="M0.000 0.000 L1000.000 0.000 L1000.000 6.000 L0.000 6.000 Z" stroke="none" stroke-width="2" fill="#00796e" stroke-dasharray="none"/>
+<text x="30" y="46" text-anchor="start" font-size="25" fill="#132e45" font-weight="700">相同的分界移动，两种不同的守恒结果</text>
+<text x="968" y="45" text-anchor="end" font-size="17" fill="#50657b" font-weight="400">rmesh   /   20</text>
+<path d="M24.000 68.000 L496.000 68.000 L496.000 350.000 L24.000 350.000 Z" stroke="#c1d1dc" stroke-width="1" fill="#ffffff" stroke-dasharray="none"/>
+<text x="260.0" y="100" text-anchor="middle" font-size="19" fill="#00796e" font-weight="700">旧网格 · 分界在 0.4</text>
+<path d="M504.000 68.000 L976.000 68.000 L976.000 350.000 L504.000 350.000 Z" stroke="#c1d1dc" stroke-width="1" fill="#ffffff" stroke-dasharray="none"/>
+<text x="740.0" y="100" text-anchor="middle" font-size="19" fill="#00796e" font-weight="700">新网格 · 分界在 0.7</text>
+<path d="M93.000 155.000 L226.600 155.000 L226.600 267.000 L93.000 267.000 Z" stroke="none" stroke-width="2" fill="#d4f2e8" stroke-dasharray="none"/>
+<path d="M226.600 155.000 L427.000 155.000 L427.000 267.000 L226.600 267.000 Z" stroke="none" stroke-width="2" fill="#e1edfb" stroke-dasharray="none"/>
+<path d="M93.000 155.000 L427.000 155.000 L427.000 267.000 L93.000 267.000 Z" stroke="#132e45" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M226.6 142 L226.6 279" stroke="#c44620" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<text x="159" y="217" text-anchor="middle" font-size="22" fill="#00796e" font-weight="400">2</text>
+<text x="367" y="217" text-anchor="middle" font-size="22" fill="#2467aa" font-weight="400">5</text>
+<text x="93" y="302" text-anchor="middle" font-size="19" fill="#132e45" font-weight="400">0</text>
+<text x="226.6" y="302" text-anchor="middle" font-size="19" fill="#132e45" font-weight="400">0.4</text>
+<text x="427" y="302" text-anchor="middle" font-size="19" fill="#132e45" font-weight="400">1</text>
+<path d="M573.000 155.000 L706.600 155.000 L706.600 267.000 L573.000 267.000 Z" stroke="none" stroke-width="2" fill="#d4f2e8" stroke-dasharray="none"/>
+<path d="M706.600 155.000 L907.000 155.000 L907.000 267.000 L706.600 267.000 Z" stroke="none" stroke-width="2" fill="#e1edfb" stroke-dasharray="none"/>
+<path d="M573.000 155.000 L907.000 155.000 L907.000 267.000 L573.000 267.000 Z" stroke="#132e45" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M806.8 142 L806.8 279" stroke="#c44620" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<text x="639" y="217" text-anchor="middle" font-size="22" fill="#00796e" font-weight="400">2</text>
+<text x="847" y="217" text-anchor="middle" font-size="22" fill="#2467aa" font-weight="400">5</text>
+<text x="756" y="217" text-anchor="middle" font-size="22" fill="#2467aa" font-weight="400">5</text>
+<path d="M706.6 155 L706.6 267" stroke="#c1d1dc" stroke-width="1" fill="none" stroke-dasharray="5 5"/>
+<text x="573" y="302" text-anchor="middle" font-size="19" fill="#132e45" font-weight="400">0</text>
+<text x="806.8" y="302" text-anchor="middle" font-size="19" fill="#132e45" font-weight="400">0.7</text>
+<text x="907" y="302" text-anchor="middle" font-size="19" fill="#132e45" font-weight="400">1</text>
+<text x="500" y="387" text-anchor="middle" font-size="18" fill="#50657b" font-weight="400">新左格包含两段旧值。保守平均为 (0.4 × 2 + 0.3 × 5) / 0.7，取新格中点会漏掉蓝色部分。</text>
+</svg>

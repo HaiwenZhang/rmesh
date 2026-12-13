@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="410" viewBox="0 0 1000 410" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<title>四叉树平衡之后还要处理接口</title>
+<path d="M0.000 0.000 L1000.000 0.000 L1000.000 410.000 L0.000 410.000 Z" stroke="none" stroke-width="2" fill="#f7fafc" stroke-dasharray="none"/>
+<path d="M0.000 0.000 L1000.000 0.000 L1000.000 6.000 L0.000 6.000 Z" stroke="none" stroke-width="2" fill="#00796e" stroke-dasharray="none"/>
+<text x="30" y="46" text-anchor="start" font-size="25" fill="#132e45" font-weight="700">四叉树平衡之后还要处理接口</text>
+<text x="968" y="45" text-anchor="end" font-size="17" fill="#50657b" font-weight="400">rmesh   /   14</text>
+<path d="M24.000 68.000 L336.000 68.000 L336.000 350.000 L24.000 350.000 Z" stroke="#c1d1dc" stroke-width="1" fill="#ffffff" stroke-dasharray="none"/>
+<text x="180.0" y="100" text-anchor="middle" font-size="19" fill="#00796e" font-weight="700">01   局部细分</text>
+<path d="M344.000 68.000 L656.000 68.000 L656.000 350.000 L344.000 350.000 Z" stroke="#c1d1dc" stroke-width="1" fill="#ffffff" stroke-dasharray="none"/>
+<text x="500.0" y="100" text-anchor="middle" font-size="19" fill="#00796e" font-weight="700">02   悬挂点</text>
+<path d="M664.000 68.000 L976.000 68.000 L976.000 350.000 L664.000 350.000 Z" stroke="#c1d1dc" stroke-width="1" fill="#ffffff" stroke-dasharray="none"/>
+<text x="820.0" y="100" text-anchor="middle" font-size="19" fill="#00796e" font-weight="700">03   一种相容连接</text>
+<path d="M66.000 157.000 L294.000 157.000 L294.000 285.000 L66.000 285.000 Z" stroke="#132e45" stroke-width="2" fill="#e1edfb" stroke-dasharray="none"/>
+<path d="M180.000 157.000 L294.000 157.000 L294.000 285.000 L180.000 285.000 Z" stroke="#132e45" stroke-width="2" fill="#d4f2e8" stroke-dasharray="none"/>
+<path d="M180 221 L294 221" stroke="#132e45" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M237 157 L237 285" stroke="#132e45" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M66.000 157.000 L180.000 157.000 L180.000 285.000 L66.000 285.000 Z" stroke="#132e45" stroke-width="2" fill="#ffffff" stroke-dasharray="none"/>
+<circle cx="180" cy="221" r="6" fill="#c44620"/>
+<path d="M386.000 157.000 L614.000 157.000 L614.000 285.000 L386.000 285.000 Z" stroke="#132e45" stroke-width="2" fill="#e1edfb" stroke-dasharray="none"/>
+<path d="M500.000 157.000 L614.000 157.000 L614.000 285.000 L500.000 285.000 Z" stroke="#132e45" stroke-width="2" fill="#d4f2e8" stroke-dasharray="none"/>
+<path d="M500 221 L614 221" stroke="#132e45" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M557 157 L557 285" stroke="#132e45" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M500 157 L500 285" stroke="#c44620" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<text x="478" y="227" text-anchor="middle" font-size="19" fill="#c44620" font-weight="400">m</text>
+<text x="500" y="322" text-anchor="middle" font-size="16" fill="#c44620" font-weight="400">粗边内多出一个点</text>
+<circle cx="500" cy="221" r="6" fill="#c44620"/>
+<path d="M706.000 157.000 L934.000 157.000 L934.000 285.000 L706.000 285.000 Z" stroke="#132e45" stroke-width="2" fill="#e1edfb" stroke-dasharray="none"/>
+<path d="M820.000 157.000 L934.000 157.000 L934.000 285.000 L820.000 285.000 Z" stroke="#132e45" stroke-width="2" fill="#d4f2e8" stroke-dasharray="none"/>
+<path d="M820 221 L934 221" stroke="#132e45" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M877 157 L877 285" stroke="#132e45" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M706 157 L820 221" stroke="#00796e" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<path d="M706 285 L820 221" stroke="#00796e" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<text x="820" y="322" text-anchor="middle" font-size="16" fill="#00796e" font-weight="400">粗侧用 3 片三角形过渡</text>
+<circle cx="820" cy="221" r="6" fill="#c44620"/>
+<text x="500" y="387" text-anchor="middle" font-size="18" fill="#50657b" font-weight="400">图中粗细两侧相差一级。若没有过渡单元或主从约束，m 会破坏连续近似。</text>
+</svg>

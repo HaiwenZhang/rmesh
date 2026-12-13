@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="410" viewBox="0 0 1000 410" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<title>薄片为何能通过半径边长比测试</title>
+<path d="M0.000 0.000 L1000.000 0.000 L1000.000 410.000 L0.000 410.000 Z" stroke="none" stroke-width="2" fill="#f7fafc" stroke-dasharray="none"/>
+<path d="M0.000 0.000 L1000.000 0.000 L1000.000 6.000 L0.000 6.000 Z" stroke="none" stroke-width="2" fill="#00796e" stroke-dasharray="none"/>
+<text x="30" y="46" text-anchor="start" font-size="25" fill="#132e45" font-weight="700">薄片为何能通过半径边长比测试</text>
+<text x="968" y="45" text-anchor="end" font-size="17" fill="#50657b" font-weight="400">rmesh   /   09A</text>
+<path d="M24.000 68.000 L336.000 68.000 L336.000 350.000 L24.000 350.000 Z" stroke="#c1d1dc" stroke-width="1" fill="#ffffff" stroke-dasharray="none"/>
+<text x="180.0" y="100" text-anchor="middle" font-size="19" fill="#00796e" font-weight="700">俯视图</text>
+<path d="M344.000 68.000 L656.000 68.000 L656.000 350.000 L344.000 350.000 Z" stroke="#c1d1dc" stroke-width="1" fill="#ffffff" stroke-dasharray="none"/>
+<text x="500.0" y="100" text-anchor="middle" font-size="19" fill="#00796e" font-weight="700">侧视图 · 放大高度</text>
+<path d="M664.000 68.000 L976.000 68.000 L976.000 350.000 L664.000 350.000 Z" stroke="#c1d1dc" stroke-width="1" fill="#ffffff" stroke-dasharray="none"/>
+<text x="820.0" y="100" text-anchor="middle" font-size="19" fill="#00796e" font-weight="700">指标随高度变化</text>
+<path d="M281 218 L79 218" stroke="#132e45" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M180 135 L79 218" stroke="#00796e" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M180 135 L281 218" stroke="#132e45" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M180 301 L79 218" stroke="#00796e" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M180 301 L281 218" stroke="#00796e" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M180 301 L180 135" stroke="#132e45" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<circle cx="79" cy="218" r="4" fill="#132e45"/>
+<text x="64" y="212" text-anchor="middle" font-size="19" fill="#132e45" font-weight="400">a</text>
+<circle cx="281" cy="218" r="4" fill="#132e45"/>
+<text x="295" y="212" text-anchor="middle" font-size="19" fill="#132e45" font-weight="400">b</text>
+<circle cx="180" cy="135" r="4" fill="#132e45"/>
+<text x="194" y="129" text-anchor="middle" font-size="19" fill="#132e45" font-weight="400">c</text>
+<circle cx="180" cy="301" r="4" fill="#132e45"/>
+<text x="194" y="295" text-anchor="middle" font-size="19" fill="#132e45" font-weight="400">d</text>
+<path d="M397 200 L584 200" stroke="#c1d1dc" stroke-width="1" fill="none" stroke-dasharray="4 3"/>
+<path d="M397 241 L584 241" stroke="#c1d1dc" stroke-width="1" fill="none" stroke-dasharray="4 3"/>
+<path d="M397 241 L490 200" stroke="#00796e" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<circle cx="397" cy="241" r="4" fill="#132e45"/>
+<path d="M584 241 L490 200" stroke="#00796e" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<circle cx="584" cy="241" r="4" fill="#132e45"/>
+<path d="M397 241 L584 241" stroke="#132e45" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<circle cx="490" cy="200" r="5" fill="#c44620"/>
+<text x="490" y="184" text-anchor="middle" font-size="16" fill="#c44620" font-weight="400">c、d 重合</text>
+<path d="M607 241 L607 200" stroke="#c44620" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<path d="M607.000 200.000 L602.217 211.005 L611.783 211.005 Z" stroke="#c44620" stroke-width="1" fill="#c44620" stroke-dasharray="none"/>
+<text x="619" y="226" text-anchor="middle" font-size="19" fill="#c44620" font-weight="400">ε</text>
+<text x="498" y="294" text-anchor="middle" font-size="19" fill="#132e45" font-weight="400">V = 2ε / 3</text>
+<text x="730" y="154" text-anchor="middle" font-size="18" fill="#132e45" font-weight="400">ε</text>
+<text x="820" y="154" text-anchor="middle" font-size="18" fill="#132e45" font-weight="400">R / ℓ</text>
+<text x="911" y="154" text-anchor="middle" font-size="18" fill="#132e45" font-weight="400">平均比</text>
+<text x="730" y="201" text-anchor="middle" font-size="18" fill="#2467aa" font-weight="400">0.1</text>
+<text x="820" y="201" text-anchor="middle" font-size="18" fill="#2467aa" font-weight="400">0.706</text>
+<text x="911" y="201" text-anchor="middle" font-size="18" fill="#c44620" font-weight="400">0.256</text>
+<text x="730" y="248" text-anchor="middle" font-size="18" fill="#2467aa" font-weight="400">0.01</text>
+<text x="820" y="248" text-anchor="middle" font-size="18" fill="#2467aa" font-weight="400">0.707</text>
+<text x="911" y="248" text-anchor="middle" font-size="18" fill="#c44620" font-weight="400">0.055</text>
+<text x="730" y="295" text-anchor="middle" font-size="18" fill="#2467aa" font-weight="400">0.001</text>
+<text x="820" y="295" text-anchor="middle" font-size="18" fill="#2467aa" font-weight="400">0.707</text>
+<text x="911" y="295" text-anchor="middle" font-size="18" fill="#c44620" font-weight="400">0.012</text>
+<path d="M696 171 L942 171" stroke="#c1d1dc" stroke-width="1" fill="none" stroke-dasharray="none"/>
+<text x="500" y="387" text-anchor="middle" font-size="18" fill="#50657b" font-weight="400">两条相对棱几乎共面时，四个面仍可形状良好。单看所有三角面，无法判定体单元是否健康。</text>
+</svg>

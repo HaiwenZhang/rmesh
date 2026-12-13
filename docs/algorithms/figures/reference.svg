@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="410" viewBox="0 0 1000 410" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<title>同一个单元，两套坐标</title>
+<path d="M0.000 0.000 L1000.000 0.000 L1000.000 410.000 L0.000 410.000 Z" stroke="none" stroke-width="2" fill="#f7fafc" stroke-dasharray="none"/>
+<path d="M0.000 0.000 L1000.000 0.000 L1000.000 6.000 L0.000 6.000 Z" stroke="none" stroke-width="2" fill="#00796e" stroke-dasharray="none"/>
+<text x="30" y="46" text-anchor="start" font-size="25" fill="#132e45" font-weight="700">同一个单元，两套坐标</text>
+<text x="968" y="45" text-anchor="end" font-size="17" fill="#50657b" font-weight="400">rmesh   /   17</text>
+<path d="M24.000 68.000 L496.000 68.000 L496.000 350.000 L24.000 350.000 Z" stroke="#c1d1dc" stroke-width="1" fill="#ffffff" stroke-dasharray="none"/>
+<text x="260.0" y="100" text-anchor="middle" font-size="19" fill="#00796e" font-weight="700">参考三角形</text>
+<path d="M504.000 68.000 L976.000 68.000 L976.000 350.000 L504.000 350.000 Z" stroke="#c1d1dc" stroke-width="1" fill="#ffffff" stroke-dasharray="none"/>
+<text x="740.0" y="100" text-anchor="middle" font-size="19" fill="#00796e" font-weight="700">实际三角形 · 水平拉伸两倍</text>
+<path d="M205.000 289.000 L338.000 289.000 L205.000 156.000 Z" stroke="#132e45" stroke-width="2" fill="#e1edfb" stroke-dasharray="none"/>
+<path d="M205 289 L238.25 255.75" stroke="#00796e" stroke-width="1.8" fill="none" stroke-dasharray="5 4"/>
+<circle cx="205" cy="289" r="4" fill="#132e45"/>
+<path d="M338 289 L238.25 255.75" stroke="#00796e" stroke-width="1.8" fill="none" stroke-dasharray="5 4"/>
+<circle cx="338" cy="289" r="4" fill="#132e45"/>
+<path d="M205 156 L238.25 255.75" stroke="#00796e" stroke-width="1.8" fill="none" stroke-dasharray="5 4"/>
+<circle cx="205" cy="156" r="4" fill="#132e45"/>
+<circle cx="238.25" cy="255.75" r="5" fill="#c44620"/>
+<text x="205" y="319" text-anchor="middle" font-size="19" fill="#132e45" font-weight="400">(0,0)</text>
+<text x="338" y="319" text-anchor="middle" font-size="19" fill="#132e45" font-weight="400">(1,0)</text>
+<text x="205" y="139" text-anchor="middle" font-size="19" fill="#132e45" font-weight="400">(0,1)</text>
+<text x="248.25" y="241.75" text-anchor="middle" font-size="17" fill="#c44620" font-weight="400">P</text>
+<text x="337" y="181" text-anchor="middle" font-size="18" fill="#2467aa" font-weight="400">A = 1/2</text>
+<path d="M600.000 289.000 L866.000 289.000 L600.000 156.000 Z" stroke="#132e45" stroke-width="2" fill="#e1edfb" stroke-dasharray="none"/>
+<path d="M600 289 L666.5 255.75" stroke="#00796e" stroke-width="1.8" fill="none" stroke-dasharray="5 4"/>
+<circle cx="600" cy="289" r="4" fill="#132e45"/>
+<path d="M866 289 L666.5 255.75" stroke="#00796e" stroke-width="1.8" fill="none" stroke-dasharray="5 4"/>
+<circle cx="866" cy="289" r="4" fill="#132e45"/>
+<path d="M600 156 L666.5 255.75" stroke="#00796e" stroke-width="1.8" fill="none" stroke-dasharray="5 4"/>
+<circle cx="600" cy="156" r="4" fill="#132e45"/>
+<circle cx="666.5" cy="255.75" r="5" fill="#c44620"/>
+<text x="600" y="319" text-anchor="middle" font-size="19" fill="#132e45" font-weight="400">(0,0)</text>
+<text x="866" y="319" text-anchor="middle" font-size="19" fill="#132e45" font-weight="400">(2,0)</text>
+<text x="600" y="139" text-anchor="middle" font-size="19" fill="#132e45" font-weight="400">(0,1)</text>
+<text x="676.5" y="241.75" text-anchor="middle" font-size="17" fill="#c44620" font-weight="400">P</text>
+<text x="732" y="181" text-anchor="middle" font-size="18" fill="#2467aa" font-weight="400">A = 1</text>
+<path d="M403 228 L541 228" stroke="#00796e" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<path d="M541.000 228.000 L529.995 223.217 L529.995 232.783 Z" stroke="#00796e" stroke-width="1" fill="#00796e" stroke-dasharray="none"/>
+<text x="472" y="210" text-anchor="middle" font-size="20" fill="#00796e" font-weight="400">J</text>
+<text x="500" y="387" text-anchor="middle" font-size="18" fill="#50657b" font-weight="400">P 的重心坐标保持 (1/2, 1/4, 1/4)。面积放大 2 倍，横向导数缩小到原来的一半。</text>
+</svg>

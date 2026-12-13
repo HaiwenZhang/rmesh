@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="410" viewBox="0 0 1000 410" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<title>一条物理缝，两套参数</title>
+<path d="M0.000 0.000 L1000.000 0.000 L1000.000 410.000 L0.000 410.000 Z" stroke="none" stroke-width="2" fill="#f7fafc" stroke-dasharray="none"/>
+<path d="M0.000 0.000 L1000.000 0.000 L1000.000 6.000 L0.000 6.000 Z" stroke="none" stroke-width="2" fill="#00796e" stroke-dasharray="none"/>
+<text x="30" y="46" text-anchor="start" font-size="25" fill="#132e45" font-weight="700">一条物理缝，两套参数</text>
+<text x="968" y="45" text-anchor="end" font-size="17" fill="#50657b" font-weight="400">rmesh   /   12</text>
+<path d="M24.000 68.000 L496.000 68.000 L496.000 350.000 L24.000 350.000 Z" stroke="#c1d1dc" stroke-width="1" fill="#ffffff" stroke-dasharray="none"/>
+<text x="260.0" y="100" text-anchor="middle" font-size="19" fill="#00796e" font-weight="700">01   展开的参数矩形</text>
+<path d="M504.000 68.000 L976.000 68.000 L976.000 350.000 L504.000 350.000 Z" stroke="#c1d1dc" stroke-width="1" fill="#ffffff" stroke-dasharray="none"/>
+<text x="740.0" y="100" text-anchor="middle" font-size="19" fill="#00796e" font-weight="700">02   卷回圆柱侧面</text>
+<path d="M105.000 139.000 L411.000 139.000 L411.000 295.000 L105.000 295.000 Z" stroke="#132e45" stroke-width="2" fill="#e1edfb" stroke-dasharray="none"/>
+<path d="M156 139 L156 295" stroke="#c1d1dc" stroke-width="1" fill="none" stroke-dasharray="none"/>
+<path d="M207 139 L207 295" stroke="#c1d1dc" stroke-width="1" fill="none" stroke-dasharray="none"/>
+<path d="M258 139 L258 295" stroke="#c1d1dc" stroke-width="1" fill="none" stroke-dasharray="none"/>
+<path d="M309 139 L309 295" stroke="#c1d1dc" stroke-width="1" fill="none" stroke-dasharray="none"/>
+<path d="M360 139 L360 295" stroke="#c1d1dc" stroke-width="1" fill="none" stroke-dasharray="none"/>
+<path d="M105 139 L105 295" stroke="#c44620" stroke-width="4" fill="none" stroke-dasharray="none"/>
+<circle cx="105" cy="139" r="5" fill="#c44620"/>
+<circle cx="105" cy="178" r="5" fill="#c44620"/>
+<circle cx="105" cy="217" r="5" fill="#c44620"/>
+<circle cx="105" cy="256" r="5" fill="#c44620"/>
+<circle cx="105" cy="295" r="5" fill="#c44620"/>
+<path d="M411 139 L411 295" stroke="#c44620" stroke-width="4" fill="none" stroke-dasharray="none"/>
+<circle cx="411" cy="139" r="5" fill="#c44620"/>
+<circle cx="411" cy="178" r="5" fill="#c44620"/>
+<circle cx="411" cy="217" r="5" fill="#c44620"/>
+<circle cx="411" cy="256" r="5" fill="#c44620"/>
+<circle cx="411" cy="295" r="5" fill="#c44620"/>
+<text x="105" y="325" text-anchor="middle" font-size="19" fill="#c44620" font-weight="400">u = 0</text>
+<text x="411" y="325" text-anchor="middle" font-size="19" fill="#c44620" font-weight="400">u = 2π</text>
+<text x="258" y="217" text-anchor="middle" font-size="19" fill="#2467aa" font-weight="400">同一 v 高度</text>
+<path d="M110 178 L406 178" stroke="#c1d1dc" stroke-width="1" fill="none" stroke-dasharray="4 4"/>
+<path d="M110 217 L406 217" stroke="#c1d1dc" stroke-width="1" fill="none" stroke-dasharray="4 4"/>
+<path d="M110 256 L406 256" stroke="#c1d1dc" stroke-width="1" fill="none" stroke-dasharray="4 4"/>
+<path d="M633 149 L633 289 A108 33 0 0 0 849 289 L849 149" stroke="#132e45" stroke-width="2" fill="#d4f2e8" stroke-dasharray="none"/>
+<ellipse cx="741" cy="149" rx="108" ry="33" stroke="#132e45" fill="#ffffff" stroke-width="2"/>
+<path d="M741 182 L741 322" stroke="#c44620" stroke-width="4" fill="none" stroke-dasharray="none"/>
+<circle cx="741" cy="182" r="5" fill="#c44620"/>
+<circle cx="741" cy="217" r="5" fill="#c44620"/>
+<circle cx="741" cy="252" r="5" fill="#c44620"/>
+<circle cx="741" cy="287" r="5" fill="#c44620"/>
+<circle cx="741" cy="322" r="5" fill="#c44620"/>
+<text x="765" y="243" text-anchor="start" font-size="17" fill="#c44620" font-weight="400">单条缝边</text>
+<path d="M440 218 L550 218" stroke="#00796e" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<path d="M550.000 218.000 L538.995 213.217 L538.995 222.783 Z" stroke="#00796e" stroke-width="1" fill="#00796e" stroke-dasharray="none"/>
+<text x="500" y="387" text-anchor="middle" font-size="18" fill="#50657b" font-weight="400">一个焊接后的 XYZ 节点可以对应多个 UV。若按 UV 去重会开裂，若只留一个 UV 会丢失参数分支。</text>
+</svg>

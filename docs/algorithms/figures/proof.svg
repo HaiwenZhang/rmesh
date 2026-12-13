@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="410" viewBox="0 0 1000 410" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<title>插入事件怎样传递最短距离</title>
+<path d="M0.000 0.000 L1000.000 0.000 L1000.000 410.000 L0.000 410.000 Z" stroke="none" stroke-width="2" fill="#f7fafc" stroke-dasharray="none"/>
+<path d="M0.000 0.000 L1000.000 0.000 L1000.000 6.000 L0.000 6.000 Z" stroke="none" stroke-width="2" fill="#00796e" stroke-dasharray="none"/>
+<text x="30" y="46" text-anchor="start" font-size="25" fill="#132e45" font-weight="700">插入事件怎样传递最短距离</text>
+<text x="968" y="45" text-anchor="end" font-size="17" fill="#50657b" font-weight="400">rmesh   /   21</text>
+<path d="M24.000 68.000 L496.000 68.000 L496.000 350.000 L24.000 350.000 Z" stroke="#c1d1dc" stroke-width="1" fill="#ffffff" stroke-dasharray="none"/>
+<text x="260.0" y="100" text-anchor="middle" font-size="19" fill="#00796e" font-weight="700">二维 · 一次可能收缩</text>
+<path d="M504.000 68.000 L976.000 68.000 L976.000 350.000 L504.000 350.000 Z" stroke="#c1d1dc" stroke-width="1" fill="#ffffff" stroke-dasharray="none"/>
+<text x="740.0" y="100" text-anchor="middle" font-size="19" fill="#00796e" font-weight="700">三维 · 两次可能收缩</text>
+<path d="M196.000 130.000 L324.000 130.000 L324.000 168.000 L196.000 168.000 Z" stroke="#00796e" stroke-width="1.5" fill="#e1edfb" stroke-dasharray="none"/>
+<text x="260" y="155" text-anchor="middle" font-size="17" fill="#132e45" font-weight="400">三角外心</text>
+<path d="M196.000 256.000 L324.000 256.000 L324.000 294.000 L196.000 294.000 Z" stroke="#00796e" stroke-width="1.5" fill="#d4f2e8" stroke-dasharray="none"/>
+<text x="260" y="281" text-anchor="middle" font-size="17" fill="#132e45" font-weight="400">段中点</text>
+<path d="M260 168 L260 256" stroke="#2467aa" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M260.000 256.000 L264.783 244.995 L255.217 244.995 Z" stroke="#2467aa" stroke-width="1" fill="#2467aa" stroke-dasharray="none"/>
+<text x="272" y="217.0" text-anchor="start" font-size="16" fill="#2467aa" font-weight="400">≥ 1/√2</text>
+<path d="M196 275 H126 V149 H177" stroke="#c44620" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M165 149 L196 149" stroke="#c44620" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M196.000 149.000 L184.995 144.217 L184.995 153.783 Z" stroke="#c44620" stroke-width="1" fill="#c44620" stroke-dasharray="none"/>
+<text x="113" y="222" text-anchor="end" font-size="16" fill="#c44620" font-weight="400">&gt; B</text>
+<text x="260" y="327" text-anchor="middle" font-size="18" fill="#132e45" font-weight="400">B / √2</text>
+<path d="M676.000 130.000 L804.000 130.000 L804.000 168.000 L676.000 168.000 Z" stroke="#00796e" stroke-width="1.5" fill="#e1edfb" stroke-dasharray="none"/>
+<text x="740" y="155" text-anchor="middle" font-size="17" fill="#132e45" font-weight="400">体外心</text>
+<path d="M676.000 196.000 L804.000 196.000 L804.000 234.000 L676.000 234.000 Z" stroke="#00796e" stroke-width="1.5" fill="#d4f2e8" stroke-dasharray="none"/>
+<text x="740" y="221" text-anchor="middle" font-size="17" fill="#132e45" font-weight="400">面外心</text>
+<path d="M740 168 L740 196" stroke="#2467aa" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M740.000 196.000 L744.783 184.995 L735.217 184.995 Z" stroke="#2467aa" stroke-width="1" fill="#2467aa" stroke-dasharray="none"/>
+<text x="752" y="187.0" text-anchor="start" font-size="16" fill="#2467aa" font-weight="400">≥ 1/√2</text>
+<path d="M676.000 262.000 L804.000 262.000 L804.000 300.000 L676.000 300.000 Z" stroke="#00796e" stroke-width="1.5" fill="#d4f2e8" stroke-dasharray="none"/>
+<text x="740" y="287" text-anchor="middle" font-size="17" fill="#132e45" font-weight="400">段中点</text>
+<path d="M740 234 L740 262" stroke="#2467aa" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M740.000 262.000 L744.783 250.995 L735.217 250.995 Z" stroke="#2467aa" stroke-width="1" fill="#2467aa" stroke-dasharray="none"/>
+<text x="752" y="253.0" text-anchor="start" font-size="16" fill="#2467aa" font-weight="400">≥ 1/√2</text>
+<path d="M676 281 H606 V149 H657" stroke="#c44620" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M645 149 L676 149" stroke="#c44620" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M676.000 149.000 L664.995 144.217 L664.995 153.783 Z" stroke="#c44620" stroke-width="1" fill="#c44620" stroke-dasharray="none"/>
+<text x="593" y="222" text-anchor="end" font-size="16" fill="#c44620" font-weight="400">&gt; B</text>
+<text x="740" y="327" text-anchor="middle" font-size="18" fill="#132e45" font-weight="400">B / 2</text>
+<text x="500" y="387" text-anchor="middle" font-size="18" fill="#50657b" font-weight="400">箭头旁是特定父子事件下的距离比下界，底部是回路乘积。图只保留说明收缩的关键路径。</text>
+</svg>

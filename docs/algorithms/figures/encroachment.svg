@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="410" viewBox="0 0 1000 410" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<title>段侵入与候选点</title>
+<path d="M0.000 0.000 L1000.000 0.000 L1000.000 410.000 L0.000 410.000 Z" stroke="none" stroke-width="2" fill="#f7fafc" stroke-dasharray="none"/>
+<path d="M0.000 0.000 L1000.000 0.000 L1000.000 6.000 L0.000 6.000 Z" stroke="none" stroke-width="2" fill="#00796e" stroke-dasharray="none"/>
+<text x="30" y="46" text-anchor="start" font-size="25" fill="#132e45" font-weight="700">段侵入与候选点</text>
+<text x="968" y="45" text-anchor="end" font-size="17" fill="#50657b" font-weight="400">rmesh   /   05</text>
+<path d="M24.000 68.000 L496.000 68.000 L496.000 350.000 L24.000 350.000 Z" stroke="#c1d1dc" stroke-width="1" fill="#ffffff" stroke-dasharray="none"/>
+<text x="260.0" y="100" text-anchor="middle" font-size="19" fill="#00796e" font-weight="700">01   先检查直径圆盘</text>
+<path d="M504.000 68.000 L976.000 68.000 L976.000 350.000 L504.000 350.000 Z" stroke="#c1d1dc" stroke-width="1" fill="#ffffff" stroke-dasharray="none"/>
+<text x="740.0" y="100" text-anchor="middle" font-size="19" fill="#00796e" font-weight="700">02   再选择插入位置</text>
+<circle cx="260" cy="222" r="101" stroke="#c44620" fill="#fde6d6" stroke-width="2" stroke-dasharray="none"/>
+<path d="M159 222 L361 222" stroke="#132e45" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<circle cx="159" cy="222" r="4" fill="#132e45"/>
+<text x="159" y="248" text-anchor="middle" font-size="19" fill="#132e45" font-weight="400">a</text>
+<circle cx="361" cy="222" r="4" fill="#132e45"/>
+<text x="361" y="248" text-anchor="middle" font-size="19" fill="#132e45" font-weight="400">b</text>
+<circle cx="260" cy="222" r="4" fill="#132e45"/>
+<text x="260" y="248" text-anchor="middle" font-size="19" fill="#132e45" font-weight="400">m</text>
+<circle cx="287" cy="163" r="6" fill="#c44620"/>
+<text x="305" y="167" text-anchor="middle" font-size="19" fill="#c44620" font-weight="400">q</text>
+<text x="261" y="284" text-anchor="middle" font-size="16" fill="#c44620" font-weight="400">点积为负</text>
+<circle cx="650" cy="300" r="4" fill="#132e45"/>
+<path d="M650 300 L742.5 137" stroke="#2467aa" stroke-width="2" fill="none" stroke-dasharray="6 6"/>
+<path d="M650 300 L742.5 208" stroke="#00796e" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<circle cx="835" cy="300" r="4" fill="#132e45"/>
+<path d="M835 300 L742.5 137" stroke="#2467aa" stroke-width="2" fill="none" stroke-dasharray="6 6"/>
+<path d="M835 300 L742.5 208" stroke="#00796e" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<path d="M650 300 L835 300" stroke="#132e45" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<path d="M742.5 300 L742.5 118" stroke="#c1d1dc" stroke-width="2" fill="none" stroke-dasharray="4 3"/>
+<circle cx="742.5" cy="137" r="5" fill="#2467aa"/>
+<circle cx="742.5" cy="208" r="5" fill="#00796e"/>
+<text x="766" y="144" text-anchor="start" font-size="17" fill="#2467aa" font-weight="400">外心候选</text>
+<text x="766" y="213" text-anchor="start" font-size="17" fill="#00796e" font-weight="400">偏心候选</text>
+<text x="742" y="326" text-anchor="middle" font-size="16" fill="#132e45" font-weight="400">最短边</text>
+<text x="500" y="387" text-anchor="middle" font-size="18" fill="#50657b" font-weight="400">左图的 q 将触发子段处理。右图只示意位置，候选仍要通过可见性、间距和侵入检查。</text>
+</svg>

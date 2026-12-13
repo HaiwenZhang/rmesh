@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="410" viewBox="0 0 1000 410" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<title>空圆冲突与插点</title>
+<path d="M0.000 0.000 L1000.000 0.000 L1000.000 410.000 L0.000 410.000 Z" stroke="none" stroke-width="2" fill="#f7fafc" stroke-dasharray="none"/>
+<path d="M0.000 0.000 L1000.000 0.000 L1000.000 6.000 L0.000 6.000 Z" stroke="none" stroke-width="2" fill="#00796e" stroke-dasharray="none"/>
+<text x="30" y="46" text-anchor="start" font-size="25" fill="#132e45" font-weight="700">空圆冲突与插点</text>
+<text x="968" y="45" text-anchor="end" font-size="17" fill="#50657b" font-weight="400">rmesh   /   03</text>
+<path d="M24.000 68.000 L336.000 68.000 L336.000 350.000 L24.000 350.000 Z" stroke="#c1d1dc" stroke-width="1" fill="#ffffff" stroke-dasharray="none"/>
+<text x="180.0" y="100" text-anchor="middle" font-size="19" fill="#00796e" font-weight="700">01   两片都冲突</text>
+<path d="M344.000 68.000 L656.000 68.000 L656.000 350.000 L344.000 350.000 Z" stroke="#c1d1dc" stroke-width="1" fill="#ffffff" stroke-dasharray="none"/>
+<text x="500.0" y="100" text-anchor="middle" font-size="19" fill="#00796e" font-weight="700">02   消去内部对角线</text>
+<path d="M664.000 68.000 L976.000 68.000 L976.000 350.000 L664.000 350.000 Z" stroke="#c1d1dc" stroke-width="1" fill="#ffffff" stroke-dasharray="none"/>
+<text x="820.0" y="100" text-anchor="middle" font-size="19" fill="#00796e" font-weight="700">03   连接新点与外周</text>
+<circle cx="180" cy="221" r="103.24" stroke="#2467aa" fill="none" stroke-width="2" stroke-dasharray="5 4"/>
+<path d="M107.000 294.000 L253.000 294.000 L253.000 148.000 L107.000 148.000 Z" stroke="#00796e" stroke-width="3" fill="#fde6d6" stroke-dasharray="none"/>
+<path d="M107 294 L253 148" stroke="#c44620" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<circle cx="107" cy="294" r="4" fill="#132e45"/>
+<circle cx="253" cy="294" r="4" fill="#132e45"/>
+<circle cx="253" cy="148" r="4" fill="#132e45"/>
+<circle cx="107" cy="148" r="4" fill="#132e45"/>
+<circle cx="180" cy="239.25" r="5" fill="#c44620"/>
+<text x="203" y="241" text-anchor="middle" font-size="19" fill="#c44620" font-weight="400">q</text>
+<path d="M427.000 294.000 L573.000 294.000 L573.000 148.000 L427.000 148.000 Z" stroke="#00796e" stroke-width="3" fill="#d4f2e8" stroke-dasharray="none"/>
+<path d="M427 294 L573 148" stroke="#c44620" stroke-width="3" fill="none" stroke-dasharray="7 5"/>
+<circle cx="427" cy="294" r="4" fill="#132e45"/>
+<circle cx="573" cy="294" r="4" fill="#132e45"/>
+<circle cx="573" cy="148" r="4" fill="#132e45"/>
+<circle cx="427" cy="148" r="4" fill="#132e45"/>
+<circle cx="500" cy="239.25" r="5" fill="#c44620"/>
+<text x="523" y="241" text-anchor="middle" font-size="19" fill="#c44620" font-weight="400">q</text>
+<text x="500" y="326" text-anchor="middle" font-size="16" fill="#50657b" font-weight="400">每条外边只出现一次</text>
+<path d="M747.000 294.000 L893.000 294.000 L893.000 148.000 L747.000 148.000 Z" stroke="#00796e" stroke-width="3" fill="#d4f2e8" stroke-dasharray="none"/>
+<path d="M747 294 L820 239.25" stroke="#2467aa" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<circle cx="747" cy="294" r="4" fill="#132e45"/>
+<path d="M893 294 L820 239.25" stroke="#2467aa" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<circle cx="893" cy="294" r="4" fill="#132e45"/>
+<path d="M893 148 L820 239.25" stroke="#2467aa" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<circle cx="893" cy="148" r="4" fill="#132e45"/>
+<path d="M747 148 L820 239.25" stroke="#2467aa" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<circle cx="747" cy="148" r="4" fill="#132e45"/>
+<circle cx="820" cy="239.25" r="5" fill="#c44620"/>
+<text x="843" y="241" text-anchor="middle" font-size="19" fill="#c44620" font-weight="400">q</text>
+<text x="500" y="387" text-anchor="middle" font-size="18" fill="#50657b" font-weight="400">两个原三角形共用同一外接圆。插入 q 后面积总和不变，三角形由 2 片变成 4 片。</text>
+</svg>

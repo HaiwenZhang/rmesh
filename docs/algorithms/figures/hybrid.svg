@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="410" viewBox="0 0 1000 410" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<title>从面网格到体网格</title>
+<path d="M0.000 0.000 L1000.000 0.000 L1000.000 410.000 L0.000 410.000 Z" stroke="none" stroke-width="2" fill="#f7fafc" stroke-dasharray="none"/>
+<path d="M0.000 0.000 L1000.000 0.000 L1000.000 6.000 L0.000 6.000 Z" stroke="none" stroke-width="2" fill="#00796e" stroke-dasharray="none"/>
+<text x="30" y="46" text-anchor="start" font-size="25" fill="#132e45" font-weight="700">从面网格到体网格</text>
+<text x="968" y="45" text-anchor="end" font-size="17" fill="#50657b" font-weight="400">rmesh   /   16</text>
+<path d="M24.000 68.000 L336.000 68.000 L336.000 350.000 L24.000 350.000 Z" stroke="#c1d1dc" stroke-width="1" fill="#ffffff" stroke-dasharray="none"/>
+<text x="180.0" y="100" text-anchor="middle" font-size="19" fill="#00796e" font-weight="700">三角形拉伸成棱柱</text>
+<path d="M344.000 68.000 L656.000 68.000 L656.000 350.000 L344.000 350.000 Z" stroke="#c1d1dc" stroke-width="1" fill="#ffffff" stroke-dasharray="none"/>
+<text x="500.0" y="100" text-anchor="middle" font-size="19" fill="#00796e" font-weight="700">四边形拉伸成六面体</text>
+<path d="M664.000 68.000 L976.000 68.000 L976.000 350.000 L664.000 350.000 Z" stroke="#c1d1dc" stroke-width="1" fill="#ffffff" stroke-dasharray="none"/>
+<text x="820.0" y="100" text-anchor="middle" font-size="19" fill="#00796e" font-weight="700">金字塔连接四边形与三角形</text>
+<path d="M75.000 255.000 L218.000 288.000 L282.000 239.000 Z" stroke="#2467aa" stroke-width="2" fill="#e1edfb" stroke-dasharray="none"/>
+<path d="M75 255 L75 160" stroke="#00796e" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<path d="M218 288 L218 193" stroke="#00796e" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<path d="M282 239 L282 144" stroke="#00796e" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<path d="M75.000 160.000 L218.000 193.000 L282.000 144.000 Z" stroke="#00796e" stroke-width="2" fill="#d4f2e8" stroke-dasharray="none"/>
+<circle cx="75" cy="160" r="4" fill="#132e45"/>
+<circle cx="218" cy="193" r="4" fill="#132e45"/>
+<circle cx="282" cy="144" r="4" fill="#132e45"/>
+<circle cx="75" cy="255" r="4" fill="#132e45"/>
+<circle cx="218" cy="288" r="4" fill="#132e45"/>
+<circle cx="282" cy="239" r="4" fill="#132e45"/>
+<text x="180" y="328" text-anchor="middle" font-size="17" fill="#50657b" font-weight="400">6 节点 · 5 面</text>
+<path d="M395.000 255.000 L538.000 288.000 L602.000 239.000 L458.000 207.000 Z" stroke="#2467aa" stroke-width="2" fill="#e1edfb" stroke-dasharray="none"/>
+<path d="M395 255 L395 160" stroke="#00796e" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<path d="M538 288 L538 193" stroke="#00796e" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<path d="M602 239 L602 144" stroke="#00796e" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<path d="M458 207 L458 112" stroke="#00796e" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<path d="M395.000 160.000 L538.000 193.000 L602.000 144.000 L458.000 112.000 Z" stroke="#00796e" stroke-width="2" fill="#d4f2e8" stroke-dasharray="none"/>
+<circle cx="395" cy="160" r="4" fill="#132e45"/>
+<circle cx="538" cy="193" r="4" fill="#132e45"/>
+<circle cx="602" cy="144" r="4" fill="#132e45"/>
+<circle cx="458" cy="112" r="4" fill="#132e45"/>
+<circle cx="395" cy="255" r="4" fill="#132e45"/>
+<circle cx="538" cy="288" r="4" fill="#132e45"/>
+<circle cx="602" cy="239" r="4" fill="#132e45"/>
+<circle cx="458" cy="207" r="4" fill="#132e45"/>
+<text x="500" y="328" text-anchor="middle" font-size="17" fill="#50657b" font-weight="400">8 节点 · 6 面</text>
+<path d="M715.000 255.000 L858.000 288.000 L922.000 239.000 L778.000 207.000 Z" stroke="#2467aa" stroke-width="2" fill="#e1edfb" stroke-dasharray="none"/>
+<path d="M715 255 L820 118" stroke="#c44620" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<path d="M858 288 L820 118" stroke="#c44620" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<path d="M922 239 L820 118" stroke="#c44620" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<path d="M778 207 L820 118" stroke="#c44620" stroke-width="3" fill="none" stroke-dasharray="5 5"/>
+<circle cx="820" cy="118" r="5" fill="#c44620"/>
+<circle cx="715" cy="255" r="4" fill="#132e45"/>
+<circle cx="858" cy="288" r="4" fill="#132e45"/>
+<circle cx="922" cy="239" r="4" fill="#132e45"/>
+<circle cx="778" cy="207" r="4" fill="#132e45"/>
+<text x="820" y="328" text-anchor="middle" font-size="17" fill="#50657b" font-weight="400">5 节点 · 5 面</text>
+<text x="500" y="387" text-anchor="middle" font-size="18" fill="#50657b" font-weight="400">三棱柱和金字塔都有五个面，但节点数不同。组合接口必须逐面比对节点和有向环。</text>
+</svg>

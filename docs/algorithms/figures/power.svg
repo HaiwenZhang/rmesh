@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="410" viewBox="0 0 1000 410" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<title>权重改变分界，不移动站点</title>
+<path d="M0.000 0.000 L1000.000 0.000 L1000.000 410.000 L0.000 410.000 Z" stroke="none" stroke-width="2" fill="#f7fafc" stroke-dasharray="none"/>
+<path d="M0.000 0.000 L1000.000 0.000 L1000.000 6.000 L0.000 6.000 Z" stroke="none" stroke-width="2" fill="#00796e" stroke-dasharray="none"/>
+<text x="30" y="46" text-anchor="start" font-size="25" fill="#132e45" font-weight="700">权重改变分界，不移动站点</text>
+<text x="968" y="45" text-anchor="end" font-size="17" fill="#50657b" font-weight="400">rmesh   /   10</text>
+<path d="M24.000 68.000 L496.000 68.000 L496.000 350.000 L24.000 350.000 Z" stroke="#c1d1dc" stroke-width="1" fill="#ffffff" stroke-dasharray="none"/>
+<text x="260.0" y="100" text-anchor="middle" font-size="19" fill="#00796e" font-weight="700">无权 · 两边均为距离平方</text>
+<path d="M504.000 68.000 L976.000 68.000 L976.000 350.000 L504.000 350.000 Z" stroke="#c1d1dc" stroke-width="1" fill="#ffffff" stroke-dasharray="none"/>
+<text x="740.0" y="100" text-anchor="middle" font-size="19" fill="#00796e" font-weight="700">左侧权重为 1，右侧为 0</text>
+<path d="M100.000 147.000 L260.000 147.000 L260.000 247.000 L100.000 247.000 Z" stroke="#00796e" stroke-width="2" fill="#d4f2e8" stroke-dasharray="none"/>
+<path d="M260.000 147.000 L420.000 147.000 L420.000 247.000 L260.000 247.000 Z" stroke="#2467aa" stroke-width="2" fill="#e1edfb" stroke-dasharray="none"/>
+<path d="M100 197 L420 197" stroke="#132e45" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M260 128 L260 266" stroke="#c44620" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<circle cx="100" cy="197" r="4" fill="#132e45"/>
+<text x="100" y="286" text-anchor="middle" font-size="19" fill="#132e45" font-weight="400">0</text>
+<circle cx="420" cy="197" r="4" fill="#132e45"/>
+<text x="420" y="286" text-anchor="middle" font-size="19" fill="#132e45" font-weight="400">2</text>
+<text x="260" y="286" text-anchor="middle" font-size="19" fill="#c44620" font-weight="400">1</text>
+<text x="260" y="325" text-anchor="middle" font-size="19" fill="#132e45" font-weight="400">x² = (x − 2)²</text>
+<path d="M580.000 147.000 L780.000 147.000 L780.000 247.000 L580.000 247.000 Z" stroke="#00796e" stroke-width="2" fill="#d4f2e8" stroke-dasharray="none"/>
+<path d="M780.000 147.000 L900.000 147.000 L900.000 247.000 L780.000 247.000 Z" stroke="#2467aa" stroke-width="2" fill="#e1edfb" stroke-dasharray="none"/>
+<path d="M580 197 L900 197" stroke="#132e45" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M780 128 L780 266" stroke="#c44620" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<circle cx="580" cy="197" r="4" fill="#132e45"/>
+<text x="580" y="286" text-anchor="middle" font-size="19" fill="#132e45" font-weight="400">0</text>
+<circle cx="900" cy="197" r="4" fill="#132e45"/>
+<text x="900" y="286" text-anchor="middle" font-size="19" fill="#132e45" font-weight="400">2</text>
+<text x="780" y="286" text-anchor="middle" font-size="19" fill="#c44620" font-weight="400">1.25</text>
+<text x="740" y="325" text-anchor="middle" font-size="19" fill="#132e45" font-weight="400">x² − 1 = (x − 2)²</text>
+<text x="500" y="387" text-anchor="middle" font-size="18" fill="#50657b" font-weight="400">左侧权重增加后分界向右移动 0.25。两边同时加相同的权重，分界不会移动。</text>
+</svg>

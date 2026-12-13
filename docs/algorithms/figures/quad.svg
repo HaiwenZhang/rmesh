@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="410" viewBox="0 0 1000 410" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<title>拓扑和几何需要分开验收</title>
+<path d="M0.000 0.000 L1000.000 0.000 L1000.000 410.000 L0.000 410.000 Z" stroke="none" stroke-width="2" fill="#f7fafc" stroke-dasharray="none"/>
+<path d="M0.000 0.000 L1000.000 0.000 L1000.000 6.000 L0.000 6.000 Z" stroke="none" stroke-width="2" fill="#00796e" stroke-dasharray="none"/>
+<text x="30" y="46" text-anchor="start" font-size="25" fill="#132e45" font-weight="700">拓扑和几何需要分开验收</text>
+<text x="968" y="45" text-anchor="end" font-size="17" fill="#50657b" font-weight="400">rmesh   /   15</text>
+<path d="M24.000 68.000 L496.000 68.000 L496.000 350.000 L24.000 350.000 Z" stroke="#c1d1dc" stroke-width="1" fill="#ffffff" stroke-dasharray="none"/>
+<text x="260.0" y="100" text-anchor="middle" font-size="19" fill="#00796e" font-weight="700">十字场中的四个方向等价</text>
+<path d="M504.000 68.000 L976.000 68.000 L976.000 350.000 L504.000 350.000 Z" stroke="#c1d1dc" stroke-width="1" fill="#ffffff" stroke-dasharray="none"/>
+<text x="740.0" y="100" text-anchor="middle" font-size="19" fill="#00796e" font-weight="700">ABC 00007079 · 补充材料第 821 页</text>
+<path d="M260 222 L352.6676394451838 193.33453995385005" stroke="#00796e" stroke-width="4" fill="none" stroke-dasharray="none"/>
+<path d="M352.668 193.335 L340.740 192.017 L343.567 201.157 Z" stroke="#00796e" stroke-width="1" fill="#00796e" stroke-dasharray="none"/>
+<path d="M260 222 L231.33453995385005 129.3323605548162" stroke="#00796e" stroke-width="4" fill="none" stroke-dasharray="none"/>
+<path d="M231.335 129.332 L230.017 141.260 L239.157 138.433 Z" stroke="#00796e" stroke-width="1" fill="#00796e" stroke-dasharray="none"/>
+<path d="M260 222 L167.3323605548162 250.66546004614992" stroke="#00796e" stroke-width="4" fill="none" stroke-dasharray="none"/>
+<path d="M167.332 250.665 L179.260 251.983 L176.433 242.843 Z" stroke="#00796e" stroke-width="1" fill="#00796e" stroke-dasharray="none"/>
+<path d="M260 222 L288.6654600461499 314.6676394451838" stroke="#00796e" stroke-width="4" fill="none" stroke-dasharray="none"/>
+<path d="M288.665 314.668 L289.983 302.740 L280.843 305.567 Z" stroke="#00796e" stroke-width="1" fill="#00796e" stroke-dasharray="none"/>
+<circle cx="260" cy="222" r="4" fill="#132e45"/>
+<text x="129" y="315" text-anchor="start" font-size="17" fill="#2467aa" font-weight="400">θ 与 θ + π/2</text>
+<text x="543" y="147" text-anchor="start" font-size="17" fill="#132e45" font-weight="700">不规则点数</text>
+<text x="590" y="173" text-anchor="middle" font-size="16" fill="#50657b" font-weight="400">前</text>
+<path d="M612.000 159.000 L832.000 159.000 L832.000 175.000 L612.000 175.000 Z" stroke="none" stroke-width="2" fill="#2467aa" stroke-dasharray="none"/>
+<text x="840.0" y="174" text-anchor="start" font-size="16" fill="#132e45" font-weight="400">1339</text>
+<text x="590" y="203" text-anchor="middle" font-size="16" fill="#50657b" font-weight="400">后</text>
+<path d="M612.000 189.000 L658.004 189.000 L658.004 205.000 L612.000 205.000 Z" stroke="none" stroke-width="2" fill="#00796e" stroke-dasharray="none"/>
+<text x="666.0044809559373" y="204" text-anchor="start" font-size="16" fill="#132e45" font-weight="400">280</text>
+<text x="543" y="252" text-anchor="start" font-size="17" fill="#132e45" font-weight="700">最小 SICN</text>
+<text x="590" y="278" text-anchor="middle" font-size="16" fill="#50657b" font-weight="400">前</text>
+<path d="M612.000 264.000 L832.000 264.000 L832.000 280.000 L612.000 280.000 Z" stroke="none" stroke-width="2" fill="#2467aa" stroke-dasharray="none"/>
+<text x="840.0" y="279" text-anchor="start" font-size="16" fill="#132e45" font-weight="400">0.517659</text>
+<text x="590" y="308" text-anchor="middle" font-size="16" fill="#50657b" font-weight="400">后</text>
+<path d="M612.000 294.000 L691.837 294.000 L691.837 310.000 L612.000 310.000 Z" stroke="none" stroke-width="2" fill="#c44620" stroke-dasharray="none"/>
+<text x="699.8369583065299" y="309" text-anchor="start" font-size="16" fill="#132e45" font-weight="400">0.187856</text>
+<text x="500" y="387" text-anchor="middle" font-size="18" fill="#50657b" font-weight="400">两组条形分别按各自的优化前值归一化。右图上项下降是改善，下项下降意味着最差质量恶化。</text>
+</svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="410" viewBox="0 0 1000 410" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<title>受限 Delaunay 的空球证书</title>
+<path d="M0.000 0.000 L1000.000 0.000 L1000.000 410.000 L0.000 410.000 Z" stroke="none" stroke-width="2" fill="#f7fafc" stroke-dasharray="none"/>
+<path d="M0.000 0.000 L1000.000 0.000 L1000.000 6.000 L0.000 6.000 Z" stroke="none" stroke-width="2" fill="#00796e" stroke-dasharray="none"/>
+<text x="30" y="46" text-anchor="start" font-size="25" fill="#132e45" font-weight="700">受限 Delaunay 的空球证书</text>
+<text x="968" y="45" text-anchor="end" font-size="17" fill="#50657b" font-weight="400">rmesh   /   11</text>
+<path d="M24.000 68.000 L496.000 68.000 L496.000 350.000 L24.000 350.000 Z" stroke="#c1d1dc" stroke-width="1" fill="#ffffff" stroke-dasharray="none"/>
+<text x="260.0" y="100" text-anchor="middle" font-size="19" fill="#00796e" font-weight="700">01   表面球心与三角形外心</text>
+<path d="M504.000 68.000 L976.000 68.000 L976.000 350.000 L504.000 350.000 Z" stroke="#c1d1dc" stroke-width="1" fill="#ffffff" stroke-dasharray="none"/>
+<text x="740.0" y="100" text-anchor="middle" font-size="19" fill="#00796e" font-weight="700">02   薄壁要求检查局部特征尺寸</text>
+<circle cx="260" cy="223" r="103" stroke="#2467aa" fill="#e1edfb" stroke-width="2" stroke-dasharray="none"/>
+<path d="M77 330.61 Q260 115.39 443 330.61" stroke="#00796e" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<path d="M260 113 L260 334" stroke="#132e45" stroke-width="2" fill="none" stroke-dasharray="6 5"/>
+<path d="M161.78 254 L358.22 254" stroke="#c44620" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<circle cx="161.78" cy="254" r="4" fill="#132e45"/>
+<circle cx="358.22" cy="254" r="4" fill="#132e45"/>
+<circle cx="260" cy="223" r="5" fill="#00796e"/>
+<circle cx="260" cy="254" r="5" fill="#c44620"/>
+<text x="281" y="211" text-anchor="start" font-size="17" fill="#00796e" font-weight="400">曲面交点</text>
+<text x="277" y="278" text-anchor="start" font-size="17" fill="#c44620" font-weight="400">面外心</text>
+<text x="192" y="300" text-anchor="middle" font-size="17" fill="#132e45" font-weight="400">对偶边</text>
+<path d="M563 179 L917 179" stroke="#00796e" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<circle cx="580" cy="179" r="4" fill="#00796e"/>
+<circle cx="625" cy="179" r="4" fill="#00796e"/>
+<circle cx="670" cy="179" r="4" fill="#00796e"/>
+<circle cx="715" cy="179" r="4" fill="#00796e"/>
+<circle cx="760" cy="179" r="4" fill="#00796e"/>
+<circle cx="805" cy="179" r="4" fill="#00796e"/>
+<circle cx="850" cy="179" r="4" fill="#00796e"/>
+<circle cx="895" cy="179" r="4" fill="#00796e"/>
+<path d="M563 271 L917 271" stroke="#00796e" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<circle cx="580" cy="271" r="4" fill="#00796e"/>
+<circle cx="625" cy="271" r="4" fill="#00796e"/>
+<circle cx="670" cy="271" r="4" fill="#00796e"/>
+<circle cx="715" cy="271" r="4" fill="#00796e"/>
+<circle cx="760" cy="271" r="4" fill="#00796e"/>
+<circle cx="805" cy="271" r="4" fill="#00796e"/>
+<circle cx="850" cy="271" r="4" fill="#00796e"/>
+<circle cx="895" cy="271" r="4" fill="#00796e"/>
+<path d="M563 225 L917 225" stroke="#c44620" stroke-width="2" fill="none" stroke-dasharray="8 5"/>
+<circle cx="704" cy="225" r="46" stroke="#2467aa" fill="none" stroke-width="2" stroke-dasharray="none"/>
+<circle cx="704" cy="225" r="4" fill="#2467aa"/>
+<text x="822" y="212" text-anchor="middle" font-size="17" fill="#c44620" font-weight="400">中轴</text>
+<text x="740" y="311" text-anchor="middle" font-size="18" fill="#132e45" font-weight="400">曲率小也可能很薄</text>
+<text x="500" y="387" text-anchor="middle" font-size="18" fill="#50657b" font-weight="400">左图为示意截面，球心取在对偶边与曲面的交点。右图相邻两层的间距限制采样。</text>
+</svg>

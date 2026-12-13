@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="410" viewBox="0 0 1000 410" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<title>两个体与三个体之间的翻转</title>
+<path d="M0.000 0.000 L1000.000 0.000 L1000.000 410.000 L0.000 410.000 Z" stroke="none" stroke-width="2" fill="#f7fafc" stroke-dasharray="none"/>
+<path d="M0.000 0.000 L1000.000 0.000 L1000.000 6.000 L0.000 6.000 Z" stroke="none" stroke-width="2" fill="#00796e" stroke-dasharray="none"/>
+<text x="30" y="46" text-anchor="start" font-size="25" fill="#132e45" font-weight="700">两个体与三个体之间的翻转</text>
+<text x="968" y="45" text-anchor="end" font-size="17" fill="#50657b" font-weight="400">rmesh   /   09B</text>
+<path d="M24.000 68.000 L496.000 68.000 L496.000 350.000 L24.000 350.000 Z" stroke="#c1d1dc" stroke-width="1" fill="#ffffff" stroke-dasharray="none"/>
+<text x="260.0" y="100" text-anchor="middle" font-size="19" fill="#00796e" font-weight="700">2 个四面体共享面 abc</text>
+<path d="M504.000 68.000 L976.000 68.000 L976.000 350.000 L504.000 350.000 Z" stroke="#c1d1dc" stroke-width="1" fill="#ffffff" stroke-dasharray="none"/>
+<text x="740.0" y="100" text-anchor="middle" font-size="19" fill="#00796e" font-weight="700">3 个四面体共享边 uv</text>
+<path d="M129.000 243.000 L375.000 259.000 L265.000 173.000 Z" stroke="#c44620" stroke-width="3" fill="#fde6d6" stroke-dasharray="none"/>
+<path d="M129 243 L243 119" stroke="#00796e" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M375 259 L243 119" stroke="#00796e" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M265 173 L243 119" stroke="#00796e" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M129 243 L280 325" stroke="#00796e" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M375 259 L280 325" stroke="#00796e" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M265 173 L280 325" stroke="#00796e" stroke-width="2" fill="none" stroke-dasharray="4 5"/>
+<circle cx="129" cy="243" r="4" fill="#132e45"/>
+<text x="115" y="248" text-anchor="middle" font-size="19" fill="#132e45" font-weight="400">a</text>
+<circle cx="375" cy="259" r="4" fill="#132e45"/>
+<text x="389" y="264" text-anchor="middle" font-size="19" fill="#132e45" font-weight="400">b</text>
+<circle cx="265" cy="173" r="4" fill="#132e45"/>
+<text x="279" y="178" text-anchor="middle" font-size="19" fill="#132e45" font-weight="400">c</text>
+<circle cx="243" cy="119" r="4" fill="#132e45"/>
+<text x="229" y="124" text-anchor="middle" font-size="19" fill="#132e45" font-weight="400">u</text>
+<circle cx="280" cy="325" r="4" fill="#132e45"/>
+<text x="294" y="330" text-anchor="middle" font-size="19" fill="#132e45" font-weight="400">v</text>
+<path d="M609.000 243.000 L855.000 259.000 L745.000 173.000 Z" stroke="#132e45" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<path d="M609 243 L723 119" stroke="#00796e" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M855 259 L723 119" stroke="#00796e" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M745 173 L723 119" stroke="#00796e" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M609 243 L760 325" stroke="#00796e" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M855 259 L760 325" stroke="#00796e" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M745 173 L760 325" stroke="#00796e" stroke-width="2" fill="none" stroke-dasharray="4 5"/>
+<path d="M723 119 L760 325" stroke="#c44620" stroke-width="4" fill="none" stroke-dasharray="none"/>
+<circle cx="609" cy="243" r="4" fill="#132e45"/>
+<text x="595" y="248" text-anchor="middle" font-size="19" fill="#132e45" font-weight="400">a</text>
+<circle cx="855" cy="259" r="4" fill="#132e45"/>
+<text x="869" y="264" text-anchor="middle" font-size="19" fill="#132e45" font-weight="400">b</text>
+<circle cx="745" cy="173" r="4" fill="#132e45"/>
+<text x="759" y="178" text-anchor="middle" font-size="19" fill="#132e45" font-weight="400">c</text>
+<circle cx="723" cy="119" r="4" fill="#132e45"/>
+<text x="709" y="124" text-anchor="middle" font-size="19" fill="#132e45" font-weight="400">u</text>
+<circle cx="760" cy="325" r="4" fill="#132e45"/>
+<text x="774" y="330" text-anchor="middle" font-size="19" fill="#132e45" font-weight="400">v</text>
+<text x="500" y="387" text-anchor="middle" font-size="18" fill="#50657b" font-weight="400">橙色是替换的内部对象。两侧具有相同的 6 片外三角面，只有合法凸空腔才能直接交换。</text>
+</svg>

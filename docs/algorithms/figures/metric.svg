@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="410" viewBox="0 0 1000 410" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<title>度量长度相同的两条边</title>
+<path d="M0.000 0.000 L1000.000 0.000 L1000.000 410.000 L0.000 410.000 Z" stroke="none" stroke-width="2" fill="#f7fafc" stroke-dasharray="none"/>
+<path d="M0.000 0.000 L1000.000 0.000 L1000.000 6.000 L0.000 6.000 Z" stroke="none" stroke-width="2" fill="#00796e" stroke-dasharray="none"/>
+<text x="30" y="46" text-anchor="start" font-size="25" fill="#132e45" font-weight="700">度量长度相同的两条边</text>
+<text x="968" y="45" text-anchor="end" font-size="17" fill="#50657b" font-weight="400">rmesh   /   13</text>
+<path d="M24.000 68.000 L496.000 68.000 L496.000 350.000 L24.000 350.000 Z" stroke="#c1d1dc" stroke-width="1" fill="#ffffff" stroke-dasharray="none"/>
+<text x="260.0" y="100" text-anchor="middle" font-size="19" fill="#00796e" font-weight="700">物理坐标 · M = diag(100, 4)</text>
+<path d="M504.000 68.000 L976.000 68.000 L976.000 350.000 L504.000 350.000 Z" stroke="#c1d1dc" stroke-width="1" fill="#ffffff" stroke-dasharray="none"/>
+<text x="740.0" y="100" text-anchor="middle" font-size="19" fill="#00796e" font-weight="700">度量坐标 · y = (10x₁, 2x₂)</text>
+<ellipse cx="260" cy="221" rx="20" ry="100" stroke="#00796e" fill="#d4f2e8" stroke-width="2"/>
+<path d="M260 221 L280 221" stroke="#c44620" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<path d="M280.000 221.000 L268.995 216.217 L268.995 225.783 Z" stroke="#c44620" stroke-width="1" fill="#c44620" stroke-dasharray="none"/>
+<path d="M260 221 L260 121" stroke="#2467aa" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<path d="M260.000 121.000 L255.217 132.005 L264.783 132.005 Z" stroke="#2467aa" stroke-width="1" fill="#2467aa" stroke-dasharray="none"/>
+<circle cx="260" cy="221" r="4" fill="#132e45"/>
+<text x="305" y="228" text-anchor="middle" font-size="19" fill="#c44620" font-weight="400">0.1</text>
+<text x="231" y="142" text-anchor="middle" font-size="19" fill="#2467aa" font-weight="400">0.5</text>
+<ellipse cx="740" cy="221" rx="100" ry="100" stroke="#00796e" fill="#d4f2e8" stroke-width="2"/>
+<path d="M740 221 L840 221" stroke="#c44620" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<path d="M840.000 221.000 L828.995 216.217 L828.995 225.783 Z" stroke="#c44620" stroke-width="1" fill="#c44620" stroke-dasharray="none"/>
+<path d="M740 221 L740 121" stroke="#2467aa" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<path d="M740.000 121.000 L735.217 132.005 L744.783 132.005 Z" stroke="#2467aa" stroke-width="1" fill="#2467aa" stroke-dasharray="none"/>
+<circle cx="740" cy="221" r="4" fill="#132e45"/>
+<text x="865" y="228" text-anchor="middle" font-size="19" fill="#c44620" font-weight="400">1</text>
+<text x="711" y="142" text-anchor="middle" font-size="19" fill="#2467aa" font-weight="400">1</text>
+<path d="M427 220 L570 220" stroke="#00796e" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<path d="M570.000 220.000 L558.995 215.217 L558.995 224.783 Z" stroke="#00796e" stroke-width="1" fill="#00796e" stroke-dasharray="none"/>
+<text x="498" y="201" text-anchor="middle" font-size="19" fill="#00796e" font-weight="400">变换</text>
+<text x="500" y="387" text-anchor="middle" font-size="18" fill="#50657b" font-weight="400">目标方向长度相差 5 倍。在归一化坐标中，两条半轴的度量长度都为 1。</text>
+</svg>

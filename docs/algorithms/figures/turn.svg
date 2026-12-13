@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="410" viewBox="0 0 1000 410" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<title>方向谓词 · 同一个三角形的两种点序</title>
+<path d="M0.000 0.000 L1000.000 0.000 L1000.000 410.000 L0.000 410.000 Z" stroke="none" stroke-width="2" fill="#f7fafc" stroke-dasharray="none"/>
+<path d="M0.000 0.000 L1000.000 0.000 L1000.000 6.000 L0.000 6.000 Z" stroke="none" stroke-width="2" fill="#00796e" stroke-dasharray="none"/>
+<text x="30" y="46" text-anchor="start" font-size="25" fill="#132e45" font-weight="700">方向谓词 · 同一个三角形的两种点序</text>
+<text x="968" y="45" text-anchor="end" font-size="17" fill="#50657b" font-weight="400">rmesh   /   02</text>
+<path d="M24.000 68.000 L496.000 68.000 L496.000 350.000 L24.000 350.000 Z" stroke="#c1d1dc" stroke-width="1" fill="#ffffff" stroke-dasharray="none"/>
+<text x="260.0" y="100" text-anchor="middle" font-size="19" fill="#00796e" font-weight="700">C 在左侧，面积为正</text>
+<path d="M504.000 68.000 L976.000 68.000 L976.000 350.000 L504.000 350.000 Z" stroke="#c1d1dc" stroke-width="1" fill="#ffffff" stroke-dasharray="none"/>
+<text x="740.0" y="100" text-anchor="middle" font-size="19" fill="#00796e" font-weight="700">交换两个点后符号相反</text>
+<path d="M144.000 288.000 L369.000 234.000 L219.000 126.000 Z" stroke="#132e45" stroke-width="2" fill="#d4f2e8" stroke-dasharray="none"/>
+<path d="M144 288 L369 234" stroke="#c44620" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<path d="M369.000 234.000 L357.182 231.917 L359.415 241.220 Z" stroke="#c44620" stroke-width="1" fill="#c44620" stroke-dasharray="none"/>
+<circle cx="144" cy="288" r="4" fill="#132e45"/>
+<text x="130" y="291" text-anchor="middle" font-size="19" fill="#132e45" font-weight="400">A</text>
+<circle cx="369" cy="234" r="4" fill="#132e45"/>
+<text x="384" y="237" text-anchor="middle" font-size="19" fill="#132e45" font-weight="400">B</text>
+<circle cx="219" cy="126" r="4" fill="#132e45"/>
+<text x="205" y="129" text-anchor="middle" font-size="19" fill="#132e45" font-weight="400">C</text>
+<text x="260" y="325" text-anchor="middle" font-size="18" fill="#132e45" font-weight="400">O2(A, B, C) = 8</text>
+<path d="M624.000 288.000 L849.000 234.000 L699.000 126.000 Z" stroke="#132e45" stroke-width="2" fill="#fde6d6" stroke-dasharray="none"/>
+<path d="M624 288 L699 126" stroke="#c44620" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<path d="M699.000 126.000 L690.036 133.977 L698.717 137.997 Z" stroke="#c44620" stroke-width="1" fill="#c44620" stroke-dasharray="none"/>
+<circle cx="624" cy="288" r="4" fill="#132e45"/>
+<text x="610" y="291" text-anchor="middle" font-size="19" fill="#132e45" font-weight="400">A</text>
+<circle cx="849" cy="234" r="4" fill="#132e45"/>
+<text x="864" y="237" text-anchor="middle" font-size="19" fill="#132e45" font-weight="400">B</text>
+<circle cx="699" cy="126" r="4" fill="#132e45"/>
+<text x="685" y="129" text-anchor="middle" font-size="19" fill="#132e45" font-weight="400">C</text>
+<text x="740" y="325" text-anchor="middle" font-size="18" fill="#132e45" font-weight="400">O2(A, C, B) = −8</text>
+<text x="500" y="387" text-anchor="middle" font-size="18" fill="#50657b" font-weight="400">示意点 A = (1,1)，B = (4,2)，C = (2,4)。方向量等于有向面积的两倍。</text>
+</svg>
