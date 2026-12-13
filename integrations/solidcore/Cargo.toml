@@ -1,0 +1,25 @@
+[workspace]
+resolver = "3"
+
+[package]
+name = "rmesh-cad"
+version = "0.2.0"
+edition = "2024"
+license = "Apache-2.0"
+publish = false
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[dependencies]
+solidcore = { git = "https://github.com/tangency-labs/solidcore.git", rev = "c5a2d69c0feb71427bc110ec65b7d39cd4531b9b" }
+solidcore-step = { git = "https://github.com/tangency-labs/solidcore.git", rev = "c5a2d69c0feb71427bc110ec65b7d39cd4531b9b" }
+solidcore-record = { git = "https://github.com/tangency-labs/solidcore.git", rev = "c5a2d69c0feb71427bc110ec65b7d39cd4531b9b" }
+solidcore-tess = { git = "https://github.com/tangency-labs/solidcore.git", rev = "c5a2d69c0feb71427bc110ec65b7d39cd4531b9b" }
+rmesh-cdt = { path = "../../crates/rmesh-cdt" }
+rmesh-io = { path = "../../crates/rmesh-io" }
+rmesh-refine = { path = "../../crates/rmesh-refine" }
+rmesh-quality = { path = "../../crates/rmesh-quality" }
+rmesh-geometry = { path = "../../crates/rmesh-geometry" }
+solidcore-ops = { git = "https://github.com/tangency-labs/solidcore.git", rev = "c5a2d69c0feb71427bc110ec65b7d39cd4531b9b" }
+rmesh-optimize = { path = "../../crates/rmesh-optimize" }

@@ -1,0 +1,16 @@
+[package]
+name = "rmesh-io"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+rmesh-core = { path = "../rmesh-core" }
+
+rmesh-topology = { path = "../rmesh-topology" }
+rmesh-geometry = { path = "../rmesh-geometry" }
+rmesh-hybrid = { path = "../rmesh-hybrid" }
+rmesh-cdt = { path = "../rmesh-cdt" }

@@ -1,0 +1,9 @@
+* text=auto
+*.rs text eol=lf
+*.toml text eol=lf
+Cargo.lock text eol=lf
+*.step text eol=lf
+*.msh text eol=lf
+*.csv text eol=lf
+*.vtk text eol=lf
+*.obj text eol=lf

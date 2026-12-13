@@ -1,0 +1,48 @@
+[package]
+name = "rmesh-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "rmesh"
+path = "src/main.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+rmesh-core = { path = "../rmesh-core" }
+rmesh-geometry = { path = "../rmesh-geometry" }
+rmesh-topology = { path = "../rmesh-topology" }
+rmesh-spatial = { path = "../rmesh-spatial" }
+rmesh-delaunay = { path = "../rmesh-delaunay" }
+rmesh-cdt = { path = "../rmesh-cdt" }
+rmesh-refine = { path = "../rmesh-refine" }
+rmesh-optimize = { path = "../rmesh-optimize" }
+rmesh-quality = { path = "../rmesh-quality" }
+rmesh-voronoi = { path = "../rmesh-voronoi" }
+rmesh-io = { path = "../rmesh-io" }
+rmesh-predicates = { path = "../rmesh-predicates" }
+
+[[test]]
+name = "pipeline"
+path = "../../tests/pipeline.rs"
+[dependencies.rmesh-hybrid]
+path = "../rmesh-hybrid"
+[dependencies.rmesh-structured]
+path = "../rmesh-structured"
+[dependencies.rmesh-extrude]
+path = "../rmesh-extrude"
+[dependencies.rmesh-recombine]
+path = "../rmesh-recombine"
+[dependencies.rmesh-transition]
+path = "../rmesh-transition"
+[dependencies.rmesh-boundary]
+path = "../rmesh-boundary"
+[[test]]
+name = "hybrid"
+path = "../../tests/hybrid.rs"
+[[test]]
+name = "volume"
+path = "../../tests/volume.rs"

@@ -1,0 +1,16 @@
+[package]
+name = "rmesh-optimize"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+rmesh-core = { path = "../rmesh-core" }
+rmesh-topology = { path = "../rmesh-topology" }
+rmesh-quality = { path = "../rmesh-quality" }
+rmesh-geometry = { path = "../rmesh-geometry" }
+
+

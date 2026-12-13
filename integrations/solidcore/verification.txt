@@ -1,0 +1,191 @@
+rmesh CAD 0.2.0 | rmesh 0.3.1 | Windows x64
+Rust: rustc 1.99.0 (b940084d7 2026-09-28)
+Cargo: cargo 1.99.0 (5f94df478 2026-08-27)
+SolidCore: c5a2d69c0feb71427bc110ec65b7d39cd4531b9b
+Root lock SHA256: 13CFB68B809F93F74D44C816745EC4391C706B91681A95C531613F2078C84FC2
+CAD lock SHA256: A65E5948A2129A97247877F41F82DE6DF30046B3CE14F34E7AD2DE364EF8B206
+Release tests: rmesh 50 + CAD 9
+Clippy and fmt passed for both workspaces.
+
+Fine cylinder: chord 0.01 mm, size 6 mm, max volume 4 mm^3, budget 60, flip target 0.1, quality floor 0.06, max relative volume error 0.005
+surface nodes=2256 triangles=4508 patches=3 unshaped_faces=0
+quality_before=2.724200e-11 below_target=159->53 passes=9 flips_23=8 flips_32=98 flips_44=8
+cad_volume_mm3=1570.7963267948967 relative_volume_error=2.033620e-3
+volume nodes=2311 tets=5740 boundary=4522 volume_mm3=1567.601923529176 min_quality=0.061762
+Elapsed seconds (single run): 5.878669
+Two runs identical. SHA256 cylinder-fine.msh C5602787A7A7917E0FC100402AFEC73EE9C6AA5D070D34CBC7CA92E3F3338D55
+Two runs identical. SHA256 cylinder-fine.csv 7FC26CB66F0E894C472D5CF21902CDC3C3A02682CC385C802D4D3DD54EE1B2EA
+solids=1 failures=0 assembly_records=0
+item=#132 name="block" mm_per_unit=1 vertices=8 edges=12 faces=6 shells=1 bounds_mm=([0.0, 0.0, 0.0], [10.0, 20.0, 30.0])
+cad_volume_mm3=6000
+loops=6 edge_uses=24 step_faces=[43, 70, 89, 104, 119, 130]
+solids=1 failures=0 assembly_records=0
+item=#84 name="cylinder" mm_per_unit=1 vertices=2 edges=3 faces=3 shells=1 bounds_mm=([-5.0, -5.0, 0.0], [5.0, 5.000000000000001, 20.000000000000004])
+cad_volume_mm3=1570.7963267948967
+loops=3 edge_uses=6 step_faces=[74, 78, 82]
+Renamed build: rmesh-cad reproducibility check in 6.3685493 seconds. Identical MSH and CSV.
+spade v2.15.1
+├── solidcore-kernel v1.0.1 (https://github.com/tangency-labs/solidcore.git?rev=c5a2d69c0feb71427bc110ec65b7d39cd4531b9b#c5a2d69c)
+├── solidcore-meshfit v1.0.1 (https://github.com/tangency-labs/solidcore.git?rev=c5a2d69c0feb71427bc110ec65b7d39cd4531b9b#c5a2d69c)
+└── solidcore-tess v0.1.0 (https://github.com/tangency-labs/solidcore.git?rev=c5a2d69c0feb71427bc110ec65b7d39cd4531b9b#c5a2d69c)
+rmesh-cad v0.2.0 (<workspace>\integrations\solidcore)
+├── rmesh-cdt v0.3.1 (<workspace>\crates\rmesh-cdt)
+│   ├── rmesh-core v0.3.1 (<workspace>\crates\rmesh-core)
+│   ├── rmesh-delaunay v0.3.1 (<workspace>\crates\rmesh-delaunay)
+│   │   ├── rmesh-core v0.3.1 (<workspace>\crates\rmesh-core)
+│   │   └── rmesh-predicates v0.3.1 (<workspace>\crates\rmesh-predicates)
+│   │       └── rmesh-core v0.3.1 (<workspace>\crates\rmesh-core)
+│   ├── rmesh-geometry v0.3.1 (<workspace>\crates\rmesh-geometry)
+│   │   ├── rmesh-core v0.3.1 (<workspace>\crates\rmesh-core)
+│   │   └── rmesh-predicates v0.3.1 (<workspace>\crates\rmesh-predicates) (*)
+│   ├── rmesh-predicates v0.3.1 (<workspace>\crates\rmesh-predicates) (*)
+│   └── rmesh-topology v0.3.1 (<workspace>\crates\rmesh-topology)
+│       └── rmesh-core v0.3.1 (<workspace>\crates\rmesh-core)
+├── rmesh-geometry v0.3.1 (<workspace>\crates\rmesh-geometry) (*)
+├── rmesh-io v0.3.1 (<workspace>\crates\rmesh-io)
+│   ├── rmesh-cdt v0.3.1 (<workspace>\crates\rmesh-cdt) (*)
+│   ├── rmesh-core v0.3.1 (<workspace>\crates\rmesh-core)
+│   ├── rmesh-geometry v0.3.1 (<workspace>\crates\rmesh-geometry) (*)
+│   ├── rmesh-hybrid v0.3.1 (<workspace>\crates\rmesh-hybrid)
+│   │   ├── rmesh-core v0.3.1 (<workspace>\crates\rmesh-core)
+│   │   ├── rmesh-geometry v0.3.1 (<workspace>\crates\rmesh-geometry) (*)
+│   │   ├── rmesh-predicates v0.3.1 (<workspace>\crates\rmesh-predicates) (*)
+│   │   ├── rmesh-quality v0.3.1 (<workspace>\crates\rmesh-quality)
+│   │   │   ├── rmesh-core v0.3.1 (<workspace>\crates\rmesh-core)
+│   │   │   ├── rmesh-geometry v0.3.1 (<workspace>\crates\rmesh-geometry) (*)
+│   │   │   └── rmesh-topology v0.3.1 (<workspace>\crates\rmesh-topology) (*)
+│   │   └── rmesh-topology v0.3.1 (<workspace>\crates\rmesh-topology) (*)
+│   └── rmesh-topology v0.3.1 (<workspace>\crates\rmesh-topology) (*)
+├── rmesh-optimize v0.3.1 (<workspace>\crates\rmesh-optimize)
+│   ├── rmesh-core v0.3.1 (<workspace>\crates\rmesh-core)
+│   ├── rmesh-geometry v0.3.1 (<workspace>\crates\rmesh-geometry) (*)
+│   ├── rmesh-quality v0.3.1 (<workspace>\crates\rmesh-quality) (*)
+│   └── rmesh-topology v0.3.1 (<workspace>\crates\rmesh-topology) (*)
+├── rmesh-quality v0.3.1 (<workspace>\crates\rmesh-quality) (*)
+├── rmesh-refine v0.3.1 (<workspace>\crates\rmesh-refine)
+│   ├── rmesh-cdt v0.3.1 (<workspace>\crates\rmesh-cdt) (*)
+│   ├── rmesh-core v0.3.1 (<workspace>\crates\rmesh-core)
+│   ├── rmesh-geometry v0.3.1 (<workspace>\crates\rmesh-geometry) (*)
+│   ├── rmesh-hybrid v0.3.1 (<workspace>\crates\rmesh-hybrid) (*)
+│   └── rmesh-predicates v0.3.1 (<workspace>\crates\rmesh-predicates) (*)
+├── solidcore v1.0.1 (https://github.com/tangency-labs/solidcore.git?rev=c5a2d69c0feb71427bc110ec65b7d39cd4531b9b#c5a2d69c)
+│   ├── solidcore-blend v1.0.1 (https://github.com/tangency-labs/solidcore.git?rev=c5a2d69c0feb71427bc110ec65b7d39cd4531b9b#c5a2d69c)
+│   │   ├── solidcore-kernel v1.0.1 (https://github.com/tangency-labs/solidcore.git?rev=c5a2d69c0feb71427bc110ec65b7d39cd4531b9b#c5a2d69c)
+│   │   │   ├── cad-geom v0.1.0 (https://github.com/tangency-labs/solidcore.git?rev=c5a2d69c0feb71427bc110ec65b7d39cd4531b9b#c5a2d69c)
+│   │   │   │   ├── cad-mesh v0.1.0 (https://github.com/tangency-labs/solidcore.git?rev=c5a2d69c0feb71427bc110ec65b7d39cd4531b9b#c5a2d69c)
+│   │   │   │   │   ├── cad-values v0.1.0 (https://github.com/tangency-labs/solidcore.git?rev=c5a2d69c0feb71427bc110ec65b7d39cd4531b9b#c5a2d69c)
+│   │   │   │   │   │   └── serde v1.0.230
+│   │   │   │   │   │       ├── serde_core v1.0.230
+│   │   │   │   │   │       └── serde_derive v1.0.230 (proc-macro)
+│   │   │   │   │   │           ├── proc-macro2 v1.0.107
+│   │   │   │   │   │           │   └── unicode-ident v1.0.27
+│   │   │   │   │   │           ├── quote v1.0.47
+│   │   │   │   │   │           │   └── proc-macro2 v1.0.107 (*)
+│   │   │   │   │   │           └── syn v3.0.10
+│   │   │   │   │   │               ├── proc-macro2 v1.0.107 (*)
+│   │   │   │   │   │               ├── quote v1.0.47 (*)
+│   │   │   │   │   │               └── unicode-ident v1.0.27
+│   │   │   │   │   └── serde v1.0.230 (*)
+│   │   │   │   ├── cad-values v0.1.0 (https://github.com/tangency-labs/solidcore.git?rev=c5a2d69c0feb71427bc110ec65b7d39cd4531b9b#c5a2d69c) (*)
+│   │   │   │   ├── serde v1.0.230 (*)
+│   │   │   │   └── solidcore-numerics v0.1.0 (https://github.com/tangency-labs/solidcore.git?rev=c5a2d69c0feb71427bc110ec65b7d39cd4531b9b#c5a2d69c)
+│   │   │   ├── cad-refusals v0.1.0 (https://github.com/tangency-labs/solidcore.git?rev=c5a2d69c0feb71427bc110ec65b7d39cd4531b9b#c5a2d69c)
+│   │   │   │   └── thiserror v2.0.21
+│   │   │   │       └── thiserror-impl v2.0.21 (proc-macro)
+│   │   │   │           ├── proc-macro2 v1.0.107 (*)
+│   │   │   │           ├── quote v1.0.47 (*)
+│   │   │   │           └── syn v3.0.10 (*)
+│   │   │   ├── cad-values v0.1.0 (https://github.com/tangency-labs/solidcore.git?rev=c5a2d69c0feb71427bc110ec65b7d39cd4531b9b#c5a2d69c) (*)
+│   │   │   ├── rayon v1.12.0
+│   │   │   │   ├── either v1.19.0
+│   │   │   │   └── rayon-core v1.13.0
+│   │   │   │       ├── crossbeam-deque v0.8.8
+│   │   │   │       │   ├── crossbeam-epoch v0.9.21
+│   │   │   │       │   │   └── crossbeam-utils v0.8.23
+│   │   │   │       │   └── crossbeam-utils v0.8.23
+│   │   │   │       └── crossbeam-utils v0.8.23
+│   │   │   ├── serde v1.0.230 (*)
+│   │   │   ├── solidcore-failure v0.1.0 (https://github.com/tangency-labs/solidcore.git?rev=c5a2d69c0feb71427bc110ec65b7d39cd4531b9b#c5a2d69c)
+│   │   │   ├── solidcore-nurbs v0.1.0 (https://github.com/tangency-labs/solidcore.git?rev=c5a2d69c0feb71427bc110ec65b7d39cd4531b9b#c5a2d69c)
+│   │   │   │   └── solidcore-numerics v0.1.0 (https://github.com/tangency-labs/solidcore.git?rev=c5a2d69c0feb71427bc110ec65b7d39cd4531b9b#c5a2d69c)
+│   │   │   ├── solidcore-par v0.1.0 (https://github.com/tangency-labs/solidcore.git?rev=c5a2d69c0feb71427bc110ec65b7d39cd4531b9b#c5a2d69c)
+│   │   │   ├── spade v2.15.1
+│   │   │   │   ├── hashbrown v0.16.1
+│   │   │   │   │   ├── allocator-api2 v0.2.22
+│   │   │   │   │   ├── equivalent v1.0.3
+│   │   │   │   │   └── foldhash v0.2.0
+│   │   │   │   ├── num-traits v0.2.19
+│   │   │   │   │   [build-dependencies]
+│   │   │   │   │   └── autocfg v1.5.1
+│   │   │   │   ├── robust v1.2.0
+│   │   │   │   └── smallvec v1.16.6
+│   │   │   └── thiserror v2.0.21 (*)
+│   │   └── solidcore-sweep v1.0.1 (https://github.com/tangency-labs/solidcore.git?rev=c5a2d69c0feb71427bc110ec65b7d39cd4531b9b#c5a2d69c)
+│   │       └── solidcore-kernel v1.0.1 (https://github.com/tangency-labs/solidcore.git?rev=c5a2d69c0feb71427bc110ec65b7d39cd4531b9b#c5a2d69c) (*)
+│   ├── solidcore-deform v1.0.1 (https://github.com/tangency-labs/solidcore.git?rev=c5a2d69c0feb71427bc110ec65b7d39cd4531b9b#c5a2d69c)
+│   │   └── solidcore-kernel v1.0.1 (https://github.com/tangency-labs/solidcore.git?rev=c5a2d69c0feb71427bc110ec65b7d39cd4531b9b#c5a2d69c) (*)
+│   ├── solidcore-develop v1.0.1 (https://github.com/tangency-labs/solidcore.git?rev=c5a2d69c0feb71427bc110ec65b7d39cd4531b9b#c5a2d69c)
+│   │   └── solidcore-kernel v1.0.1 (https://github.com/tangency-labs/solidcore.git?rev=c5a2d69c0feb71427bc110ec65b7d39cd4531b9b#c5a2d69c) (*)
+│   ├── solidcore-faceted v1.0.1 (https://github.com/tangency-labs/solidcore.git?rev=c5a2d69c0feb71427bc110ec65b7d39cd4531b9b#c5a2d69c)
+│   │   ├── cad-geom v0.1.0 (https://github.com/tangency-labs/solidcore.git?rev=c5a2d69c0feb71427bc110ec65b7d39cd4531b9b#c5a2d69c) (*)
+│   │   ├── solidcore-kernel v1.0.1 (https://github.com/tangency-labs/solidcore.git?rev=c5a2d69c0feb71427bc110ec65b7d39cd4531b9b#c5a2d69c) (*)
+│   │   └── thiserror v2.0.21 (*)
+│   ├── solidcore-forms v1.0.1 (https://github.com/tangency-labs/solidcore.git?rev=c5a2d69c0feb71427bc110ec65b7d39cd4531b9b#c5a2d69c)
+│   │   ├── cad-geom v0.1.0 (https://github.com/tangency-labs/solidcore.git?rev=c5a2d69c0feb71427bc110ec65b7d39cd4531b9b#c5a2d69c) (*)
+│   │   ├── cad-values v0.1.0 (https://github.com/tangency-labs/solidcore.git?rev=c5a2d69c0feb71427bc110ec65b7d39cd4531b9b#c5a2d69c) (*)
+│   │   └── solidcore-kernel v1.0.1 (https://github.com/tangency-labs/solidcore.git?rev=c5a2d69c0feb71427bc110ec65b7d39cd4531b9b#c5a2d69c) (*)
+│   ├── solidcore-hlr v1.0.1 (https://github.com/tangency-labs/solidcore.git?rev=c5a2d69c0feb71427bc110ec65b7d39cd4531b9b#c5a2d69c)
+│   │   ├── serde v1.0.230 (*)
+│   │   ├── solidcore-kernel v1.0.1 (https://github.com/tangency-labs/solidcore.git?rev=c5a2d69c0feb71427bc110ec65b7d39cd4531b9b#c5a2d69c) (*)
+│   │   └── thiserror v2.0.21 (*)
+│   ├── solidcore-kernel v1.0.1 (https://github.com/tangency-labs/solidcore.git?rev=c5a2d69c0feb71427bc110ec65b7d39cd4531b9b#c5a2d69c) (*)
+│   ├── solidcore-local v1.0.1 (https://github.com/tangency-labs/solidcore.git?rev=c5a2d69c0feb71427bc110ec65b7d39cd4531b9b#c5a2d69c)
+│   │   └── solidcore-kernel v1.0.1 (https://github.com/tangency-labs/solidcore.git?rev=c5a2d69c0feb71427bc110ec65b7d39cd4531b9b#c5a2d69c) (*)
+│   ├── solidcore-meshfit v1.0.1 (https://github.com/tangency-labs/solidcore.git?rev=c5a2d69c0feb71427bc110ec65b7d39cd4531b9b#c5a2d69c)
+│   │   ├── solidcore-faceted v1.0.1 (https://github.com/tangency-labs/solidcore.git?rev=c5a2d69c0feb71427bc110ec65b7d39cd4531b9b#c5a2d69c) (*)
+│   │   ├── solidcore-kernel v1.0.1 (https://github.com/tangency-labs/solidcore.git?rev=c5a2d69c0feb71427bc110ec65b7d39cd4531b9b#c5a2d69c) (*)
+│   │   └── spade v2.15.1 (*)
+│   ├── solidcore-numerics v0.1.0 (https://github.com/tangency-labs/solidcore.git?rev=c5a2d69c0feb71427bc110ec65b7d39cd4531b9b#c5a2d69c)
+│   ├── solidcore-offset v1.0.1 (https://github.com/tangency-labs/solidcore.git?rev=c5a2d69c0feb71427bc110ec65b7d39cd4531b9b#c5a2d69c)
+│   │   ├── solidcore-blend v1.0.1 (https://github.com/tangency-labs/solidcore.git?rev=c5a2d69c0feb71427bc110ec65b7d39cd4531b9b#c5a2d69c) (*)
+│   │   ├── solidcore-kernel v1.0.1 (https://github.com/tangency-labs/solidcore.git?rev=c5a2d69c0feb71427bc110ec65b7d39cd4531b9b#c5a2d69c) (*)
+│   │   └── solidcore-sweep v1.0.1 (https://github.com/tangency-labs/solidcore.git?rev=c5a2d69c0feb71427bc110ec65b7d39cd4531b9b#c5a2d69c) (*)
+│   ├── solidcore-sweep v1.0.1 (https://github.com/tangency-labs/solidcore.git?rev=c5a2d69c0feb71427bc110ec65b7d39cd4531b9b#c5a2d69c) (*)
+│   └── solidcore-threads v1.0.1 (https://github.com/tangency-labs/solidcore.git?rev=c5a2d69c0feb71427bc110ec65b7d39cd4531b9b#c5a2d69c)
+│       └── solidcore-kernel v1.0.1 (https://github.com/tangency-labs/solidcore.git?rev=c5a2d69c0feb71427bc110ec65b7d39cd4531b9b#c5a2d69c) (*)
+├── solidcore-ops v0.1.0 (https://github.com/tangency-labs/solidcore.git?rev=c5a2d69c0feb71427bc110ec65b7d39cd4531b9b#c5a2d69c)
+│   ├── cad-geom v0.1.0 (https://github.com/tangency-labs/solidcore.git?rev=c5a2d69c0feb71427bc110ec65b7d39cd4531b9b#c5a2d69c) (*)
+│   ├── cad-refusals v0.1.0 (https://github.com/tangency-labs/solidcore.git?rev=c5a2d69c0feb71427bc110ec65b7d39cd4531b9b#c5a2d69c) (*)
+│   ├── serde v1.0.230 (*)
+│   ├── solidcore v1.0.1 (https://github.com/tangency-labs/solidcore.git?rev=c5a2d69c0feb71427bc110ec65b7d39cd4531b9b#c5a2d69c) (*)
+│   ├── solidcore-convert v0.1.0 (https://github.com/tangency-labs/solidcore.git?rev=c5a2d69c0feb71427bc110ec65b7d39cd4531b9b#c5a2d69c)
+│   │   ├── solidcore v1.0.1 (https://github.com/tangency-labs/solidcore.git?rev=c5a2d69c0feb71427bc110ec65b7d39cd4531b9b#c5a2d69c) (*)
+│   │   └── solidcore-record v0.1.0 (https://github.com/tangency-labs/solidcore.git?rev=c5a2d69c0feb71427bc110ec65b7d39cd4531b9b#c5a2d69c)
+│   │       ├── cad-values v0.1.0 (https://github.com/tangency-labs/solidcore.git?rev=c5a2d69c0feb71427bc110ec65b7d39cd4531b9b#c5a2d69c) (*)
+│   │       ├── serde v1.0.230 (*)
+│   │       ├── serde_json v1.0.157
+│   │       │   ├── itoa v1.0.19
+│   │       │   ├── memchr v2.8.4
+│   │       │   ├── serde_core v1.0.230
+│   │       │   └── zmij v1.0.23
+│   │       └── thiserror v2.0.21 (*)
+│   ├── solidcore-failure v0.1.0 (https://github.com/tangency-labs/solidcore.git?rev=c5a2d69c0feb71427bc110ec65b7d39cd4531b9b#c5a2d69c)
+│   ├── solidcore-nurbs v0.1.0 (https://github.com/tangency-labs/solidcore.git?rev=c5a2d69c0feb71427bc110ec65b7d39cd4531b9b#c5a2d69c) (*)
+│   └── solidcore-record v0.1.0 (https://github.com/tangency-labs/solidcore.git?rev=c5a2d69c0feb71427bc110ec65b7d39cd4531b9b#c5a2d69c) (*)
+├── solidcore-record v0.1.0 (https://github.com/tangency-labs/solidcore.git?rev=c5a2d69c0feb71427bc110ec65b7d39cd4531b9b#c5a2d69c) (*)
+├── solidcore-step v0.1.0 (https://github.com/tangency-labs/solidcore.git?rev=c5a2d69c0feb71427bc110ec65b7d39cd4531b9b#c5a2d69c)
+│   ├── solidcore v1.0.1 (https://github.com/tangency-labs/solidcore.git?rev=c5a2d69c0feb71427bc110ec65b7d39cd4531b9b#c5a2d69c) (*)
+│   ├── solidcore-convert v0.1.0 (https://github.com/tangency-labs/solidcore.git?rev=c5a2d69c0feb71427bc110ec65b7d39cd4531b9b#c5a2d69c) (*)
+│   ├── solidcore-ops v0.1.0 (https://github.com/tangency-labs/solidcore.git?rev=c5a2d69c0feb71427bc110ec65b7d39cd4531b9b#c5a2d69c) (*)
+│   └── solidcore-record v0.1.0 (https://github.com/tangency-labs/solidcore.git?rev=c5a2d69c0feb71427bc110ec65b7d39cd4531b9b#c5a2d69c) (*)
+└── solidcore-tess v0.1.0 (https://github.com/tangency-labs/solidcore.git?rev=c5a2d69c0feb71427bc110ec65b7d39cd4531b9b#c5a2d69c)
+    ├── cad-geom v0.1.0 (https://github.com/tangency-labs/solidcore.git?rev=c5a2d69c0feb71427bc110ec65b7d39cd4531b9b#c5a2d69c) (*)
+    ├── cad-mesh v0.1.0 (https://github.com/tangency-labs/solidcore.git?rev=c5a2d69c0feb71427bc110ec65b7d39cd4531b9b#c5a2d69c) (*)
+    ├── rayon v1.12.0 (*)
+    ├── serde v1.0.230 (*)
+    ├── solidcore v1.0.1 (https://github.com/tangency-labs/solidcore.git?rev=c5a2d69c0feb71427bc110ec65b7d39cd4531b9b#c5a2d69c) (*)
+    ├── solidcore-convert v0.1.0 (https://github.com/tangency-labs/solidcore.git?rev=c5a2d69c0feb71427bc110ec65b7d39cd4531b9b#c5a2d69c) (*)
+    ├── solidcore-par v0.1.0 (https://github.com/tangency-labs/solidcore.git?rev=c5a2d69c0feb71427bc110ec65b7d39cd4531b9b#c5a2d69c)
+    ├── solidcore-record v0.1.0 (https://github.com/tangency-labs/solidcore.git?rev=c5a2d69c0feb71427bc110ec65b7d39cd4531b9b#c5a2d69c) (*)
+    ├── spade v2.15.1 (*)
+    └── thiserror v2.0.21 (*)

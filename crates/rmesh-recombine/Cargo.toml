@@ -1,0 +1,15 @@
+[package]
+name = "rmesh-recombine"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+rmesh-core = { path = "../rmesh-core" }
+rmesh-hybrid = { path = "../rmesh-hybrid" }
+rmesh-topology = { path = "../rmesh-topology" }
+rmesh-predicates = { path = "../rmesh-predicates" }
+rmesh-geometry = { path = "../rmesh-geometry" }

@@ -1,0 +1,16 @@
+[package]
+name = "rmesh-refine"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+rmesh-core = { path = "../rmesh-core" }
+rmesh-predicates = { path = "../rmesh-predicates" }
+
+rmesh-hybrid = { path = "../rmesh-hybrid" }
+rmesh-cdt = { path = "../rmesh-cdt" }
+rmesh-geometry = { path = "../rmesh-geometry" }
